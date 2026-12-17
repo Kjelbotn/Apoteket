@@ -4,7 +4,7 @@ RockThatDrugs is a Minecraft 1.21.1 NeoForge mod with botanical crops, a modular
 
 ## Current status
 
-**Version 1.1.0.** The project builds and packages through GitHub Actions. Full playtesting in a Minecraft client and dedicated server remains a separate verification step.
+**Version 1.1.1.** The project builds and packages through GitHub Actions. Full playtesting in a Minecraft client and dedicated server remains a separate verification step.
 
 ## Target platform
 
