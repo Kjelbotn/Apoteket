@@ -1,150 +1,85 @@
-# Apoteket – Design Specification
+# Apoteket – Design and Implementation
 
-## Project goals
+## Core direction
 
-- Minecraft 1.21.1, NeoForge, Java 21.
-- Keep crop growing vanilla-like: farmland, light, random ticks, bonemeal, ordinary harvesting.
-- Give each crop its own seeds, block states/models, growth stages, drops, and loot behavior.
-- Make processing recipes discoverable through JEI and EMI when installed.
-- Support vanilla furnace-family processing where appropriate.
-- Keep Mekanism optional through a compatibility layer; never require it to load the base mod.
-- Keep the mod lightweight, data-driven, configurable, and multiplayer-safe.
-- Use original 16x16 pixel-art textures consistent with Minecraft.
+Apoteket is a small Minecraft 1.21.1 NeoForge mod. It is intentionally limited to crops, items, recipes, and consumable status effects.
 
-## Scope
+No NPCs, police, gangs, crime systems, economy, quests, or custom farming simulation.
 
-The mod uses fictional game mechanics. It does not reproduce real-world drug extraction or synthesis procedures. Production chains use abstract ingredients and game recipes.
+## Farming
 
-Out of scope: NPCs, police, gangs, crime systems, economies, quests, structures, and custom irrigation, temperature, humidity, grow-light, or nutrient simulation.
+All six crops extend Minecraft's vanilla `CropBlock`:
+- Cannabis
+- Coca
+- Opium Poppy
+- Khat
+- Dreamleaf (fictional)
+- Mooncap (fictional)
 
-## Initial crop concepts
+They use normal farmland placement, vanilla random-tick growth, vanilla light checks, and bonemeal. No irrigation, temperature, humidity, nutrient, or grow-light mechanics are added. Each crop has the normal 0–7 age property and drops its matching seed item when broken; mature crops also drop the harvest item.
 
-- Cannabis crop: harvest material used by fictional game recipes.
-- Coca-like crop: fictional botanical crop with a unique harvest item.
-- Poppy crop: seed-pod harvest.
-- Khat-like crop: leaf harvest.
-- Mycology crop: fictional cultivated fungus, only if it fits vanilla crop rules.
-- Alchemical herb: fictional ingredient for abstract synthetic-style products.
+## Processing
 
-Each crop should:
-- Be planted on farmland using vanilla-like placement rules.
-- Use the normal crop age property and random-tick growth.
-- Be bonemealable using vanilla crop behavior.
-- Have a clear visual progression, targeting 5–7 ages (age 0–7 preferred for consistency).
-- Drop harvest items and seeds at balanced chances when mature.
-- Use loot tables and tags where practical.
-- Avoid custom ticking logic unless vanilla crop mechanics cannot satisfy a documented requirement.
+Each harvested ingredient has a furnace smelting recipe that turns it into a dried ingredient. These are standard `minecraft:smelting` recipes.
 
-## Items and processing
+- Vanilla Furnace works.
+- Mekanism Energized Smelter reads vanilla furnace recipes; Mekanism is not required by Apoteket.
+- JEI and EMI can display the standard recipe types without Apoteket linking against their APIs.
 
-Separate item groups:
-- Seeds.
-- Fresh plant harvests.
-- Dried/prepared botanical ingredients.
-- Fictional finished products.
-- Packaging and utility items.
+Crafting recipes combine dried ingredients with ordinary Minecraft items to create finished products. These are abstract gameplay recipes, not real-world procedures.
 
-Each finished product should have:
-- A registered item and translation.
-- A consistent inventory icon and model.
-- A balanced recipe and output count.
-- Consumable behavior only where intended.
-- An effect profile with duration, amplifier, and side effects documented.
+## Items and effects
 
-Processing is abstract and game-oriented. No real-world chemistry instructions.
+Initial consumable items:
+- Marijuana Joint
+- Hashish
+- Cocaine
+- Opium
+- Khat Bundle
+- Ecstasy
+- LSD
 
-## Machines and compatibility
+They use vanilla food-consumption support and vanilla MobEffects only. The effect combinations and durations are gameplay balancing values, not statements about real pharmacology.
 
-Base mod:
-- Vanilla crafting recipes.
-- Furnace recipes when a simple cooking/drying step makes sense.
-- Smoker/blast-furnace recipes only when semantically appropriate; do not register every recipe in every machine.
+Current effect profile:
+- Marijuana Joint: Nausea and Slowness.
+- Hashish: Nausea and Resistance.
+- Cocaine: Speed II, Hunger, and Weakness.
+- Opium: Slowness II and Nausea.
+- Khat Bundle: Speed and Hunger.
+- Ecstasy: Speed, Jump Boost II, and Nausea.
+- LSD: Night Vision, Nausea, and brief Blindness.
 
-Optional integrations:
-- JEI: display items and recipes when installed.
-- EMI: display items and recipes when installed.
-- Mekanism: optional compatibility for supported recipe types such as crushing, enriching, and smelting. No hard dependency.
-- Avoid duplicate recipe paths that bypass intended progression. Keep outputs consistent across equivalent machines.
+Durations can be balanced after in-game testing.
 
-## Effects design principles
+## Visual design
 
-Effects are fictional gameplay effects, not real pharmacology:
-- Distinct positive and negative effects per consumable.
-- No permanent player changes.
-- Prevent stacking exploits; define whether repeat use refreshes, extends, or replaces duration.
-- Apply effects server-side and synchronize correctly.
-- Provide tooltips describing gameplay effects.
-- Prefer vanilla effects; add custom effects only when they add real value.
+The initial models use Minecraft cross-crop models and vanilla texture references as placeholders. This makes the first code pass easier to validate, but is not the final art direction. Original 16x16 Apoteket pixel-art seed icons, harvest icons, product icons, and distinctive plant-stage textures should replace these placeholders before public release.
 
-Candidate effect vocabulary:
-- Speed, Slowness, Nausea, Blindness, Night Vision, Jump Boost, Hunger, and brief visual disorientation.
-- Avoid making the first release depend on complicated shaders or client-only visuals.
+The planned art direction is vanilla-compatible pixel art with distinct silhouettes and palettes for each crop, not six recolored wheat copies.
 
-## Visual direction
+## Compatibility policy
 
-- Minecraft Vanilla style, 16x16 item and block textures.
-- Readable silhouettes and distinct palettes.
-- Plants should be botanically recognizable but stylized and blocky.
-- Each crop age should have a deliberate model/texture progression; avoid a recolored wheat clone.
-- Modest machine blocks consistent with vanilla workstations.
-- Use original or properly licensed assets.
+- No required dependencies beyond NeoForge.
+- JEI and EMI are supported through standard Minecraft recipe registration.
+- Mekanism is optional. Standard furnace recipes are readable by the Energized Smelter.
+- Crusher and Enrichment Chamber recipes are deferred until a dedicated optional integration can be validated against a specific Mekanism build.
 
-## Technical baseline
+## Implemented in 0.1.0
 
-- Minecraft: 1.21.1
-- Mod loader: NeoForge
-- Java: version required by the selected NeoForge 1.21.1 MDK (Java 21).
-- Mod ID: apoteket
-- Display name: Apoteket
-- Centralized, deterministic registries.
-- Prefer data-driven recipes, loot tables, tags, models, blockstates, and language files.
-- Add dedicated-server smoke tests and a repeatable Gradle build.
-- Pin dependency versions and document optional integrations.
+- NeoForge workspace and mod metadata.
+- Six crop blocks and six plantable seed items.
+- Fresh and dried harvest items.
+- Six furnace recipes.
+- Seven shapeless crafting recipes.
+- Seven consumable items with vanilla effect combinations.
+- Creative tab and Norwegian / English translations.
+- Crop loot tables and age-specific blockstate/model definitions.
 
-## Suggested package layout
+## Next milestones
 
-src/main/java/<package>/apoteket/
-- Apoteket.java
-- registry/ModBlocks.java, ModItems.java, ModEffects.java, ModCreativeTabs.java
-- block/crop/
-- item/
-- effect/
-- recipe/
-- compat/jei/
-- compat/emi/
-- compat/mekanism/
-- config/
-
-src/main/resources/
-- META-INF/neoforge.mods.toml
-- assets/apoteket/blockstates/
-- assets/apoteket/models/block/
-- assets/apoteket/models/item/
-- assets/apoteket/textures/block/
-- assets/apoteket/textures/item/
-- assets/apoteket/lang/en_us.json
-- assets/apoteket/lang/nb_no.json
-- data/apoteket/loot_table/
-- data/apoteket/recipe/
-- data/apoteket/tags/
-
-## Milestones
-
-1. Foundation — Gradle/NeoForge project, metadata, registries, creative tab, language files, CI build.
-2. Crops — seed items, farmland crops, age models, bonemeal behavior, loot tables.
-3. Items and recipes — harvested ingredients, abstract processing chains, vanilla furnace recipes, balance.
-4. Consumables and effects — server-authoritative consumption, effect profiles, tooltips, multiplayer validation.
-5. JEI/EMI — optional integration and recipe visibility.
-6. Mekanism compatibility — separate optional integration with recipe type validation and balanced outputs.
-7. Polish — original pixel art, localization, config, dedicated-server test, release build, installation guide.
-
-## Definition of done for first playable build
-
-- Client and dedicated server start without errors.
-- All crops plant on farmland, grow through vanilla random ticks, respond to bonemeal, and drop expected loot.
-- Every registered item has a model and translation.
-- Recipes appear in supported recipe viewers when installed.
-- Optional integrations do not crash when their target mod is absent.
-- Consumables apply effects on the server and synchronize correctly.
-- Machine compatibility introduces no duplicate or overpowered recipe path.
-- Gradle build succeeds and the JAR is tested in a clean 1.21.1 NeoForge instance.
+1. Replace temporary vanilla texture references with original Apoteket pixel art.
+2. Build on CI and fix any NeoForge / Gradle API mismatches.
+3. Test crops, bonemeal, harvesting, item consumption, and recipe loading in client and dedicated server.
+4. Check recipes in JEI and EMI and confirm Energized Smelter behavior in Mekanism.
+5. Tune durations, icons, and recipe balance from gameplay tests.

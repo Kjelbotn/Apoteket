@@ -1,24 +1,24 @@
 # Apoteket
 
-A Minecraft 1.21.1 NeoForge mod for vanilla-style crops, simple processing, consumable items, and gameplay effects.
+A Minecraft 1.21.1 NeoForge mod with vanilla-style crops, simple processing chains, and fictional consumable items with gameplay effects.
 
-See [DESIGN.md](DESIGN.md) for the content plan, mechanics, visual direction, compatibility policy, and implementation milestones.
+## Development status
 
-## Status
+**Early development – 0.1.0.** The first gameplay foundation is being implemented. Initial models reuse vanilla Minecraft sprites as placeholders; original Apoteket pixel art is still planned. No tested release JAR is published yet.
 
-Design and repository foundation. No release JAR is published yet.
-
-## Target
+## Target platform
 
 - Minecraft 1.21.1
-- NeoForge
+- NeoForge 21.1.x (developed against 21.1.235)
 - Java 21
-- Mod ID: apoteket
+- Mod ID: `apoteket`
 
-## Design principles
+## Build
 
-- Vanilla-like crop growing; no custom irrigation or climate simulation.
-- Original Minecraft-style pixel art.
-- JEI/EMI support when installed.
-- Optional Mekanism integration; no hard dependency.
-- Fictionalized, abstract game recipes rather than real-world chemical procedures.
+Use Java 21 and run:
+
+```bash
+./gradlew build
+```
+
+The built JAR is written to `build/libs/`.

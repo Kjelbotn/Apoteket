@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "apoteket:poppy_pods"
+  },
+  "result": {
+    "id": "apoteket:dried_poppy"
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

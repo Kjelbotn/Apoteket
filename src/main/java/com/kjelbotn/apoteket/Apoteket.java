@@ -1,0 +1,19 @@
+package com.kjelbotn.apoteket;
+
+import com.kjelbotn.apoteket.registry.ModBlocks;
+import com.kjelbotn.apoteket.registry.ModCreativeTabs;
+import com.kjelbotn.apoteket.registry.ModItems;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+
+@Mod(Apoteket.MOD_ID)
+public final class Apoteket {
+    public static final String MOD_ID = "apoteket";
+
+    public Apoteket(IEventBus modEventBus, ModContainer modContainer) {
+        ModBlocks.BLOCKS.register(modEventBus);
+        ModItems.ITEMS.register(modEventBus);
+        ModCreativeTabs.CREATIVE_TABS.register(modEventBus);
+    }
+}
