@@ -89,7 +89,7 @@ Durations can be balanced after in-game testing.
 - Mekanism is optional. Standard furnace recipes are usable by the Energized Smelter.
 - Crusher and Enrichment Chamber recipes are deferred until a dedicated optional integration can be validated against a specific Mekanism build.
 
-## Implemented in 1.0.4
+## Implemented in 1.0.5
 
 - NeoForge workspace and mod metadata.
 - Six crop blocks and six plantable seed items with six starter-seed crafting recipes.
@@ -98,6 +98,7 @@ Durations can be balanced after in-game testing.
 - Fourteen shapeless crafting recipes: six starter-seed recipes and eight product recipes.
 - Eight consumable items with individual mixes of vanilla effects and original named status effects.
 - Eight custom MobEffects registered through NeoForge, each with an individual icon, localized name/description, and attribute modifiers.
+- Client-side effect visuals: green Verdant Ward tint, violet Dreamweight/Heavy Veil haze, warm Overdrive pulse, amber Khat Focus, pink Euphoria, muted Mellow Drift, and slow non-strobing Prismatic Drift.
 - Creative tab and Norwegian / English translations.
 - Custom laboratory block geometry, dedicated 32×32 pixel textures, block/item models, and Survival recipes.
 - Explicit Laboratory Bench menu interaction and dedicated menu title.
