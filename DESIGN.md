@@ -77,7 +77,7 @@ Durations can be balanced after in-game testing.
 - Mekanism is optional. Standard furnace recipes are usable by the Energized Smelter.
 - Crusher and Enrichment Chamber recipes are deferred until a dedicated optional integration can be validated against a specific Mekanism build.
 
-## Implemented in 0.1.0
+## Implemented in 1.0.1
 
 - NeoForge workspace and mod metadata.
 - Six crop blocks and six plantable seed items with six starter-seed crafting recipes.
