@@ -19,6 +19,7 @@ RockThatDrugs is a lightweight Minecraft 1.21.1 NeoForge mod with vanilla-style 
 - Six seed recipes so Survival players can obtain starter seeds.
 - Fresh and dried harvest items.
 - Furnace-based drying recipes.
+- Laboratory grow light for indoor farming and a separate lab bench with a 3×3 crafting interface.
 - Seven fictional consumables with vanilla status effects.
 - Norwegian and English translations.
 - JEI/EMI recipe visibility through standard Minecraft recipe types (no hard dependency).

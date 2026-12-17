@@ -25,6 +25,8 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.KHAT_SEEDS.get());
                         output.accept(ModItems.DREAMLEAF_SEEDS.get());
                         output.accept(ModItems.MOONCAP_SEEDS.get());
+                        output.accept(ModItems.LAB_GROW_LIGHT.get());
+                        output.accept(ModItems.LAB_BENCH.get());
 
                         output.accept(ModItems.FRESH_CANNABIS_BUDS.get());
                         output.accept(ModItems.COCA_LEAVES.get());

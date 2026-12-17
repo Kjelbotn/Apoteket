@@ -16,7 +16,15 @@ All six crops extend Minecraft's vanilla `CropBlock`:
 - Dreamleaf (fictional)
 - Mooncap (fictional)
 
-They use normal farmland placement, vanilla random-tick growth, vanilla light checks, and bonemeal. No irrigation, temperature, humidity, nutrient, or grow-light mechanics are added. Each crop has the normal 0–7 age property and drops its matching seed item when broken; mature crops also drop the harvest item. Each seed type has a simple shapeless recipe using vanilla items, so Survival players can obtain the first seeds.
+They use normal farmland placement, vanilla random-tick growth, vanilla light checks, and bonemeal. The laboratory grow light supplies block light indoors; growth still follows vanilla crop rules. Custom humidity, temperature, nutrient, and accelerated-growth systems are not implemented yet. Each crop has the normal 0–7 age property and drops its matching seed item when broken; mature crops also drop the harvest item. Each seed type has a simple shapeless recipe using vanilla items, so Survival players can obtain the first seeds.
+
+## Laboratory equipment
+
+- Laboratory Grow Light: a placeable level-15 light source. It supplies the light required by standard crops in indoor rooms; it does not accelerate growth beyond vanilla rules.
+- Laboratory Bench: a separate laboratory-styled crafting table with the familiar 3×3 crafting interface.
+- Both blocks can be crafted in Survival and are available in the RockThatDrugs creative tab.
+
+Next lab-system candidates are a ventilation unit, modular grow racks, a proper planter tray, and an environmental controller. Those should be added as game systems, not as instructions for real-world drug production.
 
 ## Visual system
 
@@ -59,14 +67,16 @@ Initial consumable items:
 
 They use vanilla food-consumption support and vanilla MobEffects only. The effect combinations and durations are gameplay balancing values, not statements about real pharmacology.
 
-Current effect profile:
-- Marijuana Joint: Nausea and Slowness.
-- Hashish: Nausea and Resistance.
-- Cocaine: Speed II, Hunger, and Weakness.
-- Opium: Slowness II and Nausea.
-- Khat Bundle: Speed and Hunger.
-- Ecstasy: Speed, Jump Boost II, and Nausea.
-- LSD: Night Vision, Nausea, and brief Blindness.
+Current effect profile (simplified gameplay analogies):
+- Marijuana Joint: Slowness, Nausea, and Hunger to represent impaired coordination/perception and increased appetite.
+- Hashish: stronger Slowness, Nausea, and Hunger as a more concentrated cannabis-style item.
+- Cocaine: Speed II and Haste I for stimulation, with brief Nausea as a negative side effect.
+- Opium: Slowness II, Weakness, and Nausea; Resistance is used as a simple gameplay analogy for pain relief.
+- Khat Bundle: Speed and Haste for increased alertness and energy, with brief Nausea.
+- Ecstasy: Speed, Haste, and Nausea; vanilla effects cannot directly represent empathy or emotional closeness.
+- LSD: Night Vision, Nausea, and very brief Blindness as an imperfect stand-in for altered visual perception.
+
+These are intentionally broad game abstractions. Vanilla effects cannot accurately model increased heart rate, overheating, respiratory depression, appetite suppression, empathy, or complex hallucinations.
 
 Durations can be balanced after in-game testing.
 

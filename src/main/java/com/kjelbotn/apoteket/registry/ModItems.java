@@ -22,6 +22,9 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> DREAMLEAF_SEEDS = ITEMS.registerSimpleBlockItem("dreamleaf_seeds", ModBlocks.DREAMLEAF_CROP);
     public static final DeferredItem<BlockItem> MOONCAP_SEEDS = ITEMS.registerSimpleBlockItem("mooncap_seeds", ModBlocks.MOONCAP_CROP);
 
+    public static final DeferredItem<BlockItem> LAB_GROW_LIGHT = ITEMS.registerSimpleBlockItem("lab_grow_light", ModBlocks.LAB_GROW_LIGHT);
+    public static final DeferredItem<BlockItem> LAB_BENCH = ITEMS.registerSimpleBlockItem("lab_bench", ModBlocks.LAB_BENCH);
+
     public static final DeferredItem<Item> FRESH_CANNABIS_BUDS = simple("fresh_cannabis_buds");
     public static final DeferredItem<Item> COCA_LEAVES = simple("coca_leaves");
     public static final DeferredItem<Item> POPPY_PODS = simple("poppy_pods");
@@ -42,50 +45,55 @@ public final class ModItems {
     public static final DeferredItem<Item> MARIJUANA_JOINT = ITEMS.registerItem(
             "marijuana_joint", Item::new,
             new Item.Properties().stacksTo(16).food(food(
-                    () -> new MobEffectInstance(MobEffects.CONFUSION, 20 * 25, 0),
-                    () -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20 * 12, 0)
+                    () -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20 * 30, 0),
+                    () -> new MobEffectInstance(MobEffects.CONFUSION, 20 * 20, 0),
+                    () -> new MobEffectInstance(MobEffects.HUNGER, 20 * 45, 0)
             ))
     );
 
     public static final DeferredItem<Item> HASHISH = ITEMS.registerItem(
             "hashish", Item::new,
             new Item.Properties().stacksTo(16).food(food(
-                    () -> new MobEffectInstance(MobEffects.CONFUSION, 20 * 18, 0),
-                    () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 20, 0)
+                    () -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20 * 40, 1),
+                    () -> new MobEffectInstance(MobEffects.CONFUSION, 20 * 30, 0),
+                    () -> new MobEffectInstance(MobEffects.HUNGER, 20 * 60, 0)
             ))
     );
 
     public static final DeferredItem<Item> COCAINE = ITEMS.registerItem(
             "cocaine", Item::new,
             new Item.Properties().stacksTo(16).food(food(
-                    () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 30, 1),
-                    () -> new MobEffectInstance(MobEffects.HUNGER, 20 * 40, 0),
-                    () -> new MobEffectInstance(MobEffects.WEAKNESS, 20 * 12, 0)
+                    () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 25, 1),
+                    () -> new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 25, 0),
+                    () -> new MobEffectInstance(MobEffects.CONFUSION, 20 * 8, 0)
             ))
     );
 
     public static final DeferredItem<Item> OPIUM = ITEMS.registerItem(
             "opium", Item::new,
             new Item.Properties().stacksTo(16).food(food(
-                    () -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20 * 30, 1),
-                    () -> new MobEffectInstance(MobEffects.CONFUSION, 20 * 10, 0)
+                    () -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20 * 45, 1),
+                    () -> new MobEffectInstance(MobEffects.WEAKNESS, 20 * 30, 0),
+                    () -> new MobEffectInstance(MobEffects.CONFUSION, 20 * 10, 0),
+                    () -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 25, 0)
             ))
     );
 
     public static final DeferredItem<Item> KHAT_BUNDLE = ITEMS.registerItem(
             "khat_bundle", Item::new,
             new Item.Properties().stacksTo(16).food(food(
-                    () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 35, 0),
-                    () -> new MobEffectInstance(MobEffects.HUNGER, 20 * 25, 0)
+                    () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 30, 0),
+                    () -> new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 30, 0),
+                    () -> new MobEffectInstance(MobEffects.CONFUSION, 20 * 8, 0)
             ))
     );
 
     public static final DeferredItem<Item> ECSTASY = ITEMS.registerItem(
             "ecstasy", Item::new,
             new Item.Properties().stacksTo(16).food(food(
-                    () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 40, 0),
-                    () -> new MobEffectInstance(MobEffects.JUMP, 20 * 25, 1),
-                    () -> new MobEffectInstance(MobEffects.CONFUSION, 20 * 10, 0)
+                    () -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 35, 0),
+                    () -> new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 35, 0),
+                    () -> new MobEffectInstance(MobEffects.CONFUSION, 20 * 15, 0)
             ))
     );
 
