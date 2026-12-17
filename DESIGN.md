@@ -1,8 +1,8 @@
-# Apoteket – Design and Implementation
+# RockThatDrugs – Design and Implementation
 
 ## Core direction
 
-Apoteket is a small Minecraft 1.21.1 NeoForge mod. It is intentionally limited to crops, items, recipes, and consumable status effects.
+RockThatDrugs is a small Minecraft 1.21.1 NeoForge mod. It is intentionally limited to crops, items, recipes, and consumable status effects.
 
 No NPCs, police, gangs, crime systems, economy, quests, or custom farming simulation.
 
@@ -42,7 +42,7 @@ The cannabis-to-hashish game chain has an additional furnace step:
 2. Dried cannabis plus a vanilla ingredient makes a Hashish Mixture item (an abstract game recipe).
 3. Hashish Mixture is dried in a Furnace to create the final Hashish consumable.
 
-These are ordinary Minecraft smelting recipes. Vanilla Furnace works, and Mekanism Energized Smelter can use the same furnace recipes. Mekanism is not a required dependency. JEI and EMI can display these standard recipe types without Apoteket linking against their APIs.
+These are ordinary Minecraft smelting recipes. Vanilla Furnace works, and Mekanism Energized Smelter can use the same furnace recipes. Mekanism is not a required dependency. JEI and EMI can display these standard recipe types without RockThatDrugs linking against their APIs.
 
 Other crafting recipes create the remaining finished products using abstract game ingredients. They are fictional gameplay recipes, not real-world procedures.
 
