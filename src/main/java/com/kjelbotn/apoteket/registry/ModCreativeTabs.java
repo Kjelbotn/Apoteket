@@ -47,6 +47,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.HASHISH.get());
                         output.accept(ModItems.COCAINE.get());
                         output.accept(ModItems.OPIUM.get());
+                        output.accept(ModItems.HEROIN.get());
                         output.accept(ModItems.KHAT_BUNDLE.get());
                         output.accept(ModItems.ECSTASY.get());
                         output.accept(ModItems.LSD.get());

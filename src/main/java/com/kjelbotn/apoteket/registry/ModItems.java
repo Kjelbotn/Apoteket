@@ -79,6 +79,18 @@ public final class ModItems {
             ))
     );
 
+    // Heroin is represented as a strongly sedating fictional gameplay item.
+    // Vanilla effects cannot directly model respiratory depression or overdose.
+    public static final DeferredItem<Item> HEROIN = ITEMS.registerItem(
+            "heroin", Item::new,
+            new Item.Properties().stacksTo(16).food(food(
+                    () -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20 * 60, 1),
+                    () -> new MobEffectInstance(MobEffects.WEAKNESS, 20 * 40, 1),
+                    () -> new MobEffectInstance(MobEffects.CONFUSION, 20 * 15, 0),
+                    () -> new MobEffectInstance(MobEffects.DARKNESS, 20 * 8, 0)
+            ))
+    );
+
     public static final DeferredItem<Item> KHAT_BUNDLE = ITEMS.registerItem(
             "khat_bundle", Item::new,
             new Item.Properties().stacksTo(16).food(food(

@@ -61,6 +61,7 @@ Initial consumable items:
 - Hashish
 - Cocaine
 - Opium
+- Heroin
 - Khat Bundle
 - Ecstasy
 - LSD
@@ -71,7 +72,8 @@ Current effect profile (simplified gameplay analogies):
 - Marijuana Joint: Slowness, Nausea, and Hunger to represent impaired coordination/perception and increased appetite.
 - Hashish: stronger Slowness, Nausea, and Hunger as a more concentrated cannabis-style item.
 - Cocaine: Speed II and Haste I for stimulation, with brief Nausea as a negative side effect.
-- Opium: Slowness II, Weakness, and Nausea; Resistance is used as a simple gameplay analogy for pain relief.
+- Opium: Slowness II, Weakness, Nausea, and Resistance as a simplified pain-relief analogy.
+- Heroin: Slowness II, Weakness II, Nausea, and brief Darkness to represent strong sedation and clouded awareness. Vanilla effects do not model slowed breathing or overdose.
 - Khat Bundle: Speed and Haste for increased alertness and energy, with brief Nausea.
 - Ecstasy: Speed, Haste, and Nausea; vanilla effects cannot directly represent empathy or emotional closeness.
 - LSD: Night Vision, Nausea, and very brief Blindness as an imperfect stand-in for altered visual perception.
@@ -87,14 +89,14 @@ Durations can be balanced after in-game testing.
 - Mekanism is optional. Standard furnace recipes are usable by the Energized Smelter.
 - Crusher and Enrichment Chamber recipes are deferred until a dedicated optional integration can be validated against a specific Mekanism build.
 
-## Implemented in 1.0.2
+## Implemented in 1.0.3
 
 - NeoForge workspace and mod metadata.
 - Six crop blocks and six plantable seed items with six starter-seed crafting recipes.
 - Fresh and dried harvest items.
 - Seven furnace recipes, including the final hashish drying step.
-- Thirteen shapeless crafting recipes: six starter-seed recipes and seven processing recipes.
-- Seven consumable items with vanilla effect combinations.
+- Fourteen shapeless crafting recipes: six starter-seed recipes and eight product recipes.
+- Eight consumable items with distinct vanilla effect combinations, including heroin.
 - Creative tab and Norwegian / English translations.
 - Custom laboratory block geometry, dedicated 32×32 pixel textures, block/item models, and Survival recipes.
 - Explicit Laboratory Bench menu interaction and dedicated menu title.
