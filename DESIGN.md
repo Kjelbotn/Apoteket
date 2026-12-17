@@ -20,9 +20,9 @@ They use normal farmland placement, vanilla random-tick growth, vanilla light ch
 
 ## Laboratory equipment
 
-- Laboratory Grow Light: a placeable level-15 light source. It supplies the light required by standard crops in indoor rooms; it does not accelerate growth beyond vanilla rules.
-- Laboratory Bench: a separate laboratory-styled crafting table with the familiar 3×3 crafting interface.
-- Both blocks can be crafted in Survival and are available in the RockThatDrugs creative tab.
+- Laboratory Grow Light: a custom low-profile LED panel with a bright diffuser, metal heat-sink housing, red/blue spectrum details, level-15 light emission, and a reduced collision shape. It supplies the light required by standard crops in indoor rooms; it does not accelerate growth beyond vanilla rules.
+- Laboratory Bench: a custom multi-part workbench model with metal legs, drawers, a stainless work surface, and an integrated status display. It opens the standard 3×3 crafting menu through an explicit server-side interaction and uses a dedicated menu title. Its collision shape follows the visible table rather than occupying the full block.
+- Both blocks retain their existing registry IDs, can be crafted in Survival, drop themselves when broken, and are available in the RockThatDrugs creative tab.
 
 Next lab-system candidates are a ventilation unit, modular grow racks, a proper planter tray, and an environmental controller. Those should be added as game systems, not as instructions for real-world drug production.
 
@@ -87,7 +87,7 @@ Durations can be balanced after in-game testing.
 - Mekanism is optional. Standard furnace recipes are usable by the Energized Smelter.
 - Crusher and Enrichment Chamber recipes are deferred until a dedicated optional integration can be validated against a specific Mekanism build.
 
-## Implemented in 1.0.1
+## Implemented in 1.0.2
 
 - NeoForge workspace and mod metadata.
 - Six crop blocks and six plantable seed items with six starter-seed crafting recipes.
@@ -96,6 +96,8 @@ Durations can be balanced after in-game testing.
 - Thirteen shapeless crafting recipes: six starter-seed recipes and seven processing recipes.
 - Seven consumable items with vanilla effect combinations.
 - Creative tab and Norwegian / English translations.
+- Custom laboratory block geometry, dedicated 32×32 pixel textures, block/item models, and Survival recipes.
+- Explicit Laboratory Bench menu interaction and dedicated menu title.
 - Crop loot tables, age-specific blockstate/model definitions, and original 32×32 PNG textures.
 
 ## Remaining checks

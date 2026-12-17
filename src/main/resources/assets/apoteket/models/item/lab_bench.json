@@ -1,3 +1,6 @@
 {
-  "parent": "apoteket:block/lab_bench"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "apoteket:item/lab_bench"
+  }
 }
