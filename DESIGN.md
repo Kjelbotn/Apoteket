@@ -18,6 +18,21 @@ All six crops extend Minecraft's vanilla `CropBlock`:
 
 They use normal farmland placement, vanilla random-tick growth, vanilla light checks, and bonemeal. No irrigation, temperature, humidity, nutrient, or grow-light mechanics are added. Each crop has the normal 0–7 age property and drops its matching seed item when broken; mature crops also drop the harvest item. Each seed type has a simple shapeless recipe using vanilla items, so Survival players can obtain the first seeds.
 
+## Visual system
+
+The first art pass has been replaced with a more botanically grounded 32×32 pixel-art direction.
+
+- Cannabis: hand-shaped, serrated leaf clusters and denser mature foliage.
+- Coca: smoother, broader oval leaves on a branching shrub silhouette.
+- Opium poppy: lobed foliage, pink flower stage, and a distinctive mature seed capsule.
+- Khat: a woody branching silhouette with narrower oval leaves and reddish stems.
+- Dreamleaf: a fictional flowering herb with muted blue-violet foliage.
+- Mooncap: a small mushroom crop with separate cap and stem silhouettes.
+
+All plants use four 32×32 transparent sprite textures mapped across the vanilla CropBlock age states. The item art is also 32×32, with separate icons for seeds, raw harvests, dried materials, intermediate mixture, and finished products. The palette is restrained and shaded to look natural while staying compatible with Minecraft's pixel-art style.
+
+Plant models continue to use Minecraft cross-crop geometry; the crop growth, farmland placement, random ticks, light checks, and bonemeal behavior are unchanged.
+
 ## Processing
 
 Each fresh harvest has a standard `minecraft:smelting` recipe that turns it into a dried ingredient.
@@ -55,10 +70,6 @@ Current effect profile:
 
 Durations can be balanced after in-game testing.
 
-## Visual design
-
-The first visual pass includes original 16×16 Apoteket pixel-art textures: four crop growth stages for each of the six crops, plus separate icons for seeds, fresh harvests, dried ingredients, intermediate hashish mixture, and all seven finished products. The art uses distinct silhouettes and palettes and is intentionally vanilla-compatible. Plant models use Minecraft's cross-crop geometry. Icons should still be reviewed in-game and refined for readability before public release.
-
 ## Compatibility policy
 
 - No required dependencies beyond NeoForge.
@@ -75,7 +86,7 @@ The first visual pass includes original 16×16 Apoteket pixel-art textures: four
 - Thirteen shapeless crafting recipes: six starter-seed recipes and seven processing recipes.
 - Seven consumable items with vanilla effect combinations.
 - Creative tab and Norwegian / English translations.
-- Crop loot tables, age-specific blockstate/model definitions, and original 16×16 PNG textures.
+- Crop loot tables, age-specific blockstate/model definitions, and original 32×32 PNG textures.
 
 ## Remaining checks
 
@@ -83,4 +94,4 @@ The first visual pass includes original 16×16 Apoteket pixel-art textures: four
 2. Test planting, bonemeal, growth, maturity drops, and item consumption.
 3. Confirm recipes in JEI and EMI.
 4. Confirm Energized Smelter behavior in Mekanism.
-5. Tune durations, icons, and recipe balance from gameplay tests.
+5. Review texture readability in-game and tune the sprites where needed.

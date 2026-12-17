@@ -4,7 +4,7 @@ A lightweight Minecraft 1.21.1 NeoForge mod with vanilla-style crops, simple pro
 
 ## Current status
 
-**Version 0.1.0 – early playable build.** The code compiles and packages successfully in GitHub Actions. Resource JSON and 16×16 PNG assets have been checked. A full in-game client and dedicated-server playtest is still pending.
+**Version 0.1.0 – early playable build.** The code compiles and packages successfully in GitHub Actions. The visual rework now includes original 32×32 transparent PNG textures for all six crop families and all registered seed, harvest, dried-material, intermediate, and finished-product items. A full in-game client and dedicated-server playtest is still pending.
 
 ## Target platform
 
@@ -23,6 +23,14 @@ A lightweight Minecraft 1.21.1 NeoForge mod with vanilla-style crops, simple pro
 - Norwegian and English translations.
 - JEI/EMI recipe visibility through standard Minecraft recipe types (no hard dependency).
 - Mekanism Energized Smelter compatibility through standard vanilla smelting recipes; Mekanism is optional.
+
+## Visual rework
+
+- 32×32 transparent pixel-art textures, designed to remain crisp at Minecraft scale.
+- Four distinct growth-stage textures for each plant.
+- Plant silhouettes take cues from real botanical features: cannabis' serrated leaf clusters, coca's smoother oval leaves, poppy flowers and seed capsules, and khat's woody stems and oval foliage.
+- Dreamleaf and Mooncap remain fictional species, but share the same grounded botanical art direction.
+- Seeds, fresh harvests, dried ingredients, intermediate items, and finished products have individual icons.
 
 All processing recipes are abstract game mechanics, not real-world chemical procedures.
 
