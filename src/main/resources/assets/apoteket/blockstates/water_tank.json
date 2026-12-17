@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "fill_level=0": {
+      "model": "apoteket:block/water_tank"
+    },
+    "fill_level=1": {
+      "model": "apoteket:block/water_tank"
+    },
+    "fill_level=2": {
+      "model": "apoteket:block/water_tank"
+    },
+    "fill_level=3": {
+      "model": "apoteket:block/water_tank"
+    },
+    "fill_level=4": {
+      "model": "apoteket:block/water_tank"
+    }
+  }
+}

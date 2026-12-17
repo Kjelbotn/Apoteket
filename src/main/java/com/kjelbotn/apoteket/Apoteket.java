@@ -1,6 +1,7 @@
 package com.kjelbotn.apoteket;
 
 import com.kjelbotn.apoteket.registry.ModBlocks;
+import com.kjelbotn.apoteket.registry.ModBlockEntities;
 import com.kjelbotn.apoteket.registry.ModCreativeTabs;
 import com.kjelbotn.apoteket.registry.ModEffects;
 import com.kjelbotn.apoteket.registry.ModItems;
@@ -14,6 +15,8 @@ public final class Apoteket {
 
     public Apoteket(IEventBus modEventBus, ModContainer modContainer) {
         ModEffects.MOB_EFFECTS.register(modEventBus);
+        ModBlockEntities.BLOCK_ENTITY_TYPES.register(modEventBus);
+        modEventBus.addListener(ModBlockEntities::registerCapabilities);
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModCreativeTabs.CREATIVE_TABS.register(modEventBus);

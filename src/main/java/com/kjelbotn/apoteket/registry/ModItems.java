@@ -25,6 +25,13 @@ public final class ModItems {
 
     public static final DeferredItem<BlockItem> LAB_GROW_LIGHT = ITEMS.registerSimpleBlockItem("lab_grow_light", ModBlocks.LAB_GROW_LIGHT);
     public static final DeferredItem<BlockItem> LAB_BENCH = ITEMS.registerSimpleBlockItem("lab_bench", ModBlocks.LAB_BENCH);
+    public static final DeferredItem<BlockItem> LAB_PLANTER = ITEMS.registerSimpleBlockItem("lab_planter", ModBlocks.LAB_PLANTER);
+    public static final DeferredItem<BlockItem> VENTILATION_UNIT = ITEMS.registerSimpleBlockItem("ventilation_unit", ModBlocks.VENTILATION_UNIT);
+    public static final DeferredItem<BlockItem> ENVIRONMENTAL_CONTROLLER = ITEMS.registerSimpleBlockItem("environmental_controller", ModBlocks.ENVIRONMENTAL_CONTROLLER);
+    public static final DeferredItem<BlockItem> WATER_TANK = ITEMS.registerSimpleBlockItem("water_tank", ModBlocks.WATER_TANK);
+    public static final DeferredItem<BlockItem> WATER_PUMP = ITEMS.registerSimpleBlockItem("water_pump", ModBlocks.WATER_PUMP);
+    public static final DeferredItem<BlockItem> SPRINKLER = ITEMS.registerSimpleBlockItem("sprinkler", ModBlocks.SPRINKLER);
+    public static final DeferredItem<BlockItem> DRYING_RACK = ITEMS.registerSimpleBlockItem("drying_rack", ModBlocks.DRYING_RACK);
 
     public static final DeferredItem<Item> FRESH_CANNABIS_BUDS = simple("fresh_cannabis_buds");
     public static final DeferredItem<Item> COCA_LEAVES = simple("coca_leaves");

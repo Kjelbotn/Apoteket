@@ -1,0 +1,43 @@
+{
+  "ambientocclusion": true,
+  "textures": {
+    "particle": "apoteket:block/ventilation_side",
+    "front": "apoteket:block/ventilation_front",
+    "side": "apoteket:block/ventilation_side",
+    "top": "apoteket:block/ventilation_top"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "north": {
+          "texture": "#front"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

@@ -24,7 +24,16 @@ They use normal farmland placement, vanilla random-tick growth, vanilla light ch
 - Laboratory Bench: a custom multi-part workbench model with metal legs, drawers, a stainless work surface, and an integrated status display. It opens the standard 3×3 crafting menu through an explicit server-side interaction and uses a dedicated menu title. Its collision shape follows the visible table rather than occupying the full block.
 - Both blocks retain their existing registry IDs, can be crafted in Survival, drop themselves when broken, and are available in the RockThatDrugs creative tab.
 
-Next lab-system candidates are a ventilation unit, modular grow racks, a proper planter tray, and an environmental controller. Those should be added as game systems, not as instructions for real-world drug production.
+Laboratory systems:
+- Laboratory Planter: a low metal tray with moisture state. RockThatDrugs crops can be planted directly on it; sprinkler spray restores moisture.
+- Ventilation Unit: toggleable fan that emits visible cloud and smoke airflow particles in its facing direction.
+- Environmental Controller: scans a 9×5×9 room envelope and reports local block light, grow lights, ventilation units, sprinklers, water tanks, and planters.
+- Water Tank: 16,000 mB water storage exposed through NeoForge's standard block fluid capability.
+- Water Pump: 4,000 mB buffer, pulls from the block behind it and pushes toward the block in front. It also exposes a standard fluid handler.
+- Sprinkler: 2,000 mB water buffer; every four seconds it consumes 50 mB, emits visible splash particles, and restores nearby planter moisture.
+- Drying Rack: four hanging slots for fresh harvest items. Items dry over 1,200 ticks (60 seconds) and can be collected as the matching dried ingredient. The Furnace recipes remain available as a faster alternative.
+
+Water tanks, pumps, and sprinklers expose NeoForge `Capabilities.FluidHandler.BLOCK`. Mekanism Mechanical Pipes can connect to these standard handlers; Mekanism remains optional. No Mekanism API or dependency is bundled.
 
 ## Visual system
 
@@ -89,7 +98,7 @@ Durations can be balanced after in-game testing.
 - Mekanism is optional. Standard furnace recipes are usable by the Energized Smelter.
 - Crusher and Enrichment Chamber recipes are deferred until a dedicated optional integration can be validated against a specific Mekanism build.
 
-## Implemented in 1.0.5
+## Implemented in 1.1.0
 
 - NeoForge workspace and mod metadata.
 - Six crop blocks and six plantable seed items with six starter-seed crafting recipes.
@@ -101,6 +110,11 @@ Durations can be balanced after in-game testing.
 - Client-side effect visuals: green Verdant Ward tint, violet Dreamweight/Heavy Veil haze, warm Overdrive pulse, amber Khat Focus, pink Euphoria, muted Mellow Drift, and slow non-strobing Prismatic Drift.
 - Creative tab and Norwegian / English translations.
 - Custom laboratory block geometry, dedicated 32×32 pixel textures, block/item models, and Survival recipes.
+- Moisture-aware Laboratory Planter support for all six crops.
+- Ventilation Unit with active/inactive control and visible airflow particles.
+- Environmental Controller room status readout.
+- Water Tank, directional Water Pump, and Sprinkler using standard NeoForge fluid capabilities.
+- Four-slot Drying Rack with block-entity item rendering and timed fresh-to-dried item conversion.
 - Explicit Laboratory Bench menu interaction and dedicated menu title.
 - Crop loot tables, age-specific blockstate/model definitions, and original 32×32 PNG textures.
 

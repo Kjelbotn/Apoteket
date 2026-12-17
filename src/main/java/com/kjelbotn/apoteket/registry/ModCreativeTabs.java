@@ -27,6 +27,13 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.MOONCAP_SEEDS.get());
                         output.accept(ModItems.LAB_GROW_LIGHT.get());
                         output.accept(ModItems.LAB_BENCH.get());
+                        output.accept(ModItems.LAB_PLANTER.get());
+                        output.accept(ModItems.VENTILATION_UNIT.get());
+                        output.accept(ModItems.ENVIRONMENTAL_CONTROLLER.get());
+                        output.accept(ModItems.WATER_TANK.get());
+                        output.accept(ModItems.WATER_PUMP.get());
+                        output.accept(ModItems.SPRINKLER.get());
+                        output.accept(ModItems.DRYING_RACK.get());
 
                         output.accept(ModItems.FRESH_CANNABIS_BUDS.get());
                         output.accept(ModItems.COCA_LEAVES.get());

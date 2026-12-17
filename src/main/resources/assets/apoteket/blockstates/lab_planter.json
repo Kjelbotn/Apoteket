@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "moisture=0": {
+      "model": "apoteket:block/lab_planter"
+    },
+    "moisture=1": {
+      "model": "apoteket:block/lab_planter"
+    },
+    "moisture=2": {
+      "model": "apoteket:block/lab_planter"
+    },
+    "moisture=3": {
+      "model": "apoteket:block/lab_planter"
+    },
+    "moisture=4": {
+      "model": "apoteket:block/lab_planter"
+    },
+    "moisture=5": {
+      "model": "apoteket:block/lab_planter"
+    },
+    "moisture=6": {
+      "model": "apoteket:block/lab_planter"
+    },
+    "moisture=7": {
+      "model": "apoteket:block/lab_planter"
+    }
+  }
+}

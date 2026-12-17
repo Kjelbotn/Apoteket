@@ -1,0 +1,17 @@
+package com.kjelbotn.apoteket.client;
+
+import com.kjelbotn.apoteket.Apoteket;
+import com.kjelbotn.apoteket.registry.ModBlockEntities;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+
+@EventBusSubscriber(modid = Apoteket.MOD_ID, value = Dist.CLIENT)
+public final class ClientRenderers {
+    private ClientRenderers() {}
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(ModBlockEntities.DRYING_RACK.get(), DryingRackRenderer::new);
+    }
+}
