@@ -25,12 +25,12 @@ They use normal farmland placement, vanilla random-tick growth, vanilla light ch
 - Both blocks retain their existing registry IDs, can be crafted in Survival, drop themselves when broken, and are available in the RockThatDrugs creative tab.
 
 Laboratory systems:
-- Laboratory Planter: a low metal tray with a 0–7 moisture reserve and distinct dry/wet top textures. RockThatDrugs crops can be planted directly on it; moisture slowly drains, and crops pause when a tray reaches zero. A water bucket or sprinkler spray restores moisture.
+- Laboratory Planter: a farmland-height metal grow tray with a framed soil bed, a 0–7 moisture reserve, and distinct dry/wet soil textures. Its top collision surface is 15/16 of a block high, matching vanilla farmland so crops do not float. RockThatDrugs crops can be planted directly on it; moisture slowly drains, and crops pause when a tray reaches zero. A water bucket or sprinkler spray restores moisture.
 - Ventilation Unit: toggleable fan that emits visible cloud and smoke airflow particles in its facing direction.
 - Environmental Controller: scans a 9×5×9 room envelope and reports local block light, grow lights, ventilation units, sprinklers, water tanks, and planters.
-- Water Tank: 16,000 mB water storage exposed through NeoForge's standard block fluid capability.
-- Water Pump: 4,000 mB buffer, pulls from the block behind it and pushes toward the block in front. It also exposes a standard fluid handler.
-- Sprinkler: 2,000 mB water buffer; every four seconds it consumes 50 mB, emits visible splash particles, and restores nearby planter moisture.
+- Water Tank: 16,000 mB water storage exposed through NeoForge's standard block fluid capability. Its standard baked model is explicitly rendered.
+- Water Pump: 4,000 mB buffer, pulls from the block behind it and pushes toward the block in front. It also exposes a standard fluid handler and explicitly renders its directional block model.
+- Sprinkler: 2,000 mB water buffer; every four seconds it consumes 50 mB, emits visible splash particles, and restores nearby planter moisture. Its stand and radial sprinkler head render through the block model.
 - Drying Rack: four hanging slots for fresh harvest items. Items dry over 1,200 ticks (60 seconds) and can be collected as the matching dried ingredient. The Furnace recipes remain available as a faster alternative.
 
 Water tanks, pumps, and sprinklers expose NeoForge `Capabilities.FluidHandler.BLOCK`. Mekanism Mechanical Pipes can connect to these standard handlers; Mekanism remains optional. No Mekanism API or dependency is bundled.
@@ -98,7 +98,7 @@ Durations can be balanced after in-game testing.
 - Mekanism is optional. Standard furnace recipes are usable by the Energized Smelter.
 - Crusher and Enrichment Chamber recipes are deferred until a dedicated optional integration can be validated against a specific Mekanism build.
 
-## Implemented in 1.1.1
+## Implemented in 1.1.2
 
 - NeoForge workspace and mod metadata.
 - Six crop blocks and six plantable seed items with six starter-seed crafting recipes.
@@ -114,7 +114,8 @@ Durations can be balanced after in-game testing.
 - Ventilation Unit with active/inactive control and visible airflow particles.
 - Environmental Controller room status readout.
 - Water Tank, directional Water Pump, and Sprinkler using standard NeoForge fluid capabilities.
-- Four-slot Drying Rack with block-entity item rendering and timed fresh-to-dried item conversion.
+- Four-slot Drying Rack with block-entity item rendering, an explicitly rendered rack model, and timed fresh-to-dried item conversion.
+- Explicit `RenderShape.MODEL` on every model-based `BaseEntityBlock` used by the laboratory, preventing the base entity block's invisible default from hiding equipment.
 - Explicit Laboratory Bench menu interaction and dedicated menu title.
 - Crop loot tables, age-specific blockstate/model definitions, and original 32×32 PNG textures.
 

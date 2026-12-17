@@ -4,7 +4,7 @@ RockThatDrugs is a Minecraft 1.21.1 NeoForge mod with botanical crops, a modular
 
 ## Current status
 
-**Version 1.1.1.** The project builds and packages through GitHub Actions. Full playtesting in a Minecraft client and dedicated server remains a separate verification step.
+**Version 1.1.2.** The project builds and packages through GitHub Actions. Full playtesting in a Minecraft client and dedicated server remains a separate verification step.
 
 ## Target platform
 
@@ -17,11 +17,11 @@ RockThatDrugs is a Minecraft 1.21.1 NeoForge mod with botanical crops, a modular
 
 - Six plantable crops with vanilla farmland support.
 - Six starter-seed recipes, harvest items, and dried ingredients.
-- Laboratory Planter trays with visible dry/wet states. Water them with a water bucket or automatic sprinkler; crops on a fully dry tray pause growth until watered.
+- Full-height Laboratory Planter trays with metal rim, visible soil bed, and dry/wet states; crops sit at the same surface height as vanilla farmland. Water them with a water bucket or automatic sprinkler; crops on a fully dry tray pause growth until watered.
 - Laboratory Grow Light and a separate Laboratory Bench with its own 3×3 crafting interaction.
 - Ventilation Unit with toggleable fan and visible airflow particles.
 - Environmental Controller that scans and reports nearby laboratory equipment and block light.
-- Water Tanks, directional Water Pumps, and Sprinklers using standard NeoForge fluid capabilities.
+- Water Tanks, directional Water Pumps, and Sprinklers using standard NeoForge fluid capabilities; all block-entity blocks explicitly render their block models.
 - Mekanism Mechanical Pipes can connect to the fluid handlers; Mekanism is optional and is not a required dependency.
 - Four-slot Drying Rack with visible hanging items and timed drying. Furnace recipes remain available as an alternative.
 - Eight fictional consumables with vanilla and eight original signature status effects.

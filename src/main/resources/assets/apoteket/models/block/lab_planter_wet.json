@@ -2,8 +2,10 @@
   "ambientocclusion": true,
   "textures": {
     "particle": "apoteket:block/lab_planter_side",
-    "side": "apoteket:block/lab_planter_side",
-    "top": "apoteket:block/lab_planter_top"
+    "metal": "apoteket:block/lab_planter_side",
+    "rim": "minecraft:block/iron_block",
+    "soil": "apoteket:block/lab_planter_top",
+    "soil_side": "minecraft:block/dirt"
   },
   "elements": [
     {
@@ -14,27 +16,187 @@
       ],
       "to": [
         16,
-        4,
+        13,
         16
       ],
       "faces": {
         "down": {
-          "texture": "#side"
+          "texture": "#metal"
         },
         "up": {
-          "texture": "#top"
+          "texture": "#metal"
         },
         "north": {
-          "texture": "#side"
+          "texture": "#metal"
         },
         "south": {
-          "texture": "#side"
+          "texture": "#metal"
         },
         "west": {
-          "texture": "#side"
+          "texture": "#metal"
         },
         "east": {
-          "texture": "#side"
+          "texture": "#metal"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        13,
+        1
+      ],
+      "to": [
+        15,
+        15,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "#soil_side"
+        },
+        "up": {
+          "texture": "#soil"
+        },
+        "north": {
+          "texture": "#soil_side"
+        },
+        "south": {
+          "texture": "#soil_side"
+        },
+        "west": {
+          "texture": "#soil_side"
+        },
+        "east": {
+          "texture": "#soil_side"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        13,
+        0
+      ],
+      "to": [
+        1,
+        15,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        }
+      }
+    },
+    {
+      "from": [
+        15,
+        13,
+        0
+      ],
+      "to": [
+        16,
+        15,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        13,
+        0
+      ],
+      "to": [
+        15,
+        15,
+        1
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        13,
+        15
+      ],
+      "to": [
+        15,
+        15,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "north": {
+          "texture": "#metal"
+        },
+        "south": {
+          "texture": "#metal"
+        },
+        "west": {
+          "texture": "#metal"
+        },
+        "east": {
+          "texture": "#metal"
         }
       }
     }

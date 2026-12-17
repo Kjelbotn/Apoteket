@@ -26,7 +26,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class LabPlanterBlock extends Block {
     public static final MapCodec<LabPlanterBlock> CODEC = simpleCodec(LabPlanterBlock::new);
     public static final IntegerProperty MOISTURE = IntegerProperty.create("moisture", 0, 7);
-    private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 4, 16);
+    // Match the 15-pixel farmland surface so standard CropBlock models start at soil level.
+    private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 15, 16);
 
     public LabPlanterBlock(Properties properties) {
         super(properties.randomTicks().sound(SoundType.METAL));
