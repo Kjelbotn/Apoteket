@@ -1,6 +1,6 @@
-# Apoteket
+# RockThatDrugs
 
-A lightweight Minecraft 1.21.1 NeoForge mod with vanilla-style crops, simple processing chains, fictional consumables, and gameplay status effects.
+RockThatDrugs is a lightweight Minecraft 1.21.1 NeoForge mod with vanilla-style crops, simple processing chains, fictional consumables, and gameplay status effects.
 
 ## Current status
 
@@ -11,7 +11,7 @@ A lightweight Minecraft 1.21.1 NeoForge mod with vanilla-style crops, simple pro
 - Minecraft 1.21.1
 - NeoForge 21.1.x (developed against 21.1.235)
 - Java 21
-- Mod ID: `apoteket`
+- Mod ID: `apoteket` (kept as the internal registry namespace for existing-world compatibility)
 
 ## Features
 
