@@ -4,7 +4,7 @@ RockThatDrugs is a lightweight Minecraft 1.21.1 NeoForge mod with vanilla-style 
 
 ## Current status
 
-**Version 0.1.0 – early playable build.** The code compiles and packages successfully in GitHub Actions. The visual rework now includes original 32×32 transparent PNG textures for all six crop families and all registered seed, harvest, dried-material, intermediate, and finished-product items. A full in-game client and dedicated-server playtest is still pending.
+**Version 1.0.1.** The project builds and packages through GitHub Actions. It includes original 32×32 transparent PNG textures for all six crop families and registered seed, harvest, dried-material, intermediate, and finished-product items. Full in-game client and dedicated-server verification is still pending.
 
 ## Target platform
 
