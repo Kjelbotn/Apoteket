@@ -54,9 +54,7 @@ Durations can be balanced after in-game testing.
 
 ## Visual design
 
-The initial models use Minecraft cross-crop models and vanilla texture references as placeholders. This makes the first code pass easier to validate, but is not the final art direction. Original 16x16 Apoteket pixel-art seed icons, harvest icons, product icons, and distinctive plant-stage textures should replace these placeholders before public release.
-
-The planned art direction is vanilla-compatible pixel art with distinct silhouettes and palettes for each crop, not six recolored wheat copies.
+The first visual pass now includes original 16x16 Apoteket pixel-art textures: four crop growth stages for each of the six crops, plus separate icons for seeds, fresh harvests, dried ingredients, and all seven finished products. The art uses distinct silhouettes and palettes and is intentionally vanilla-compatible. Models use Minecraft's cross-crop geometry for the plants. The icons should still be reviewed in-game and refined for readability before a public release.
 
 ## Compatibility policy
 
