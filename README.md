@@ -1,10 +1,10 @@
 # Apoteket
 
-A Minecraft 1.21.1 NeoForge mod with vanilla-style crops, simple processing chains, and fictional consumable items with gameplay effects.
+A lightweight Minecraft 1.21.1 NeoForge mod with vanilla-style crops, simple processing chains, fictional consumables, and gameplay status effects.
 
-## Development status
+## Current status
 
-**Early development – 0.1.0.** The first gameplay foundation is being implemented. Initial models reuse vanilla Minecraft sprites as placeholders; original Apoteket pixel art is still planned. No tested release JAR is published yet.
+**Version 0.1.0 – early playable build.** The code compiles and packages successfully in GitHub Actions. Resource JSON and 16×16 PNG assets have been checked. A full in-game client and dedicated-server playtest is still pending.
 
 ## Target platform
 
@@ -12,6 +12,19 @@ A Minecraft 1.21.1 NeoForge mod with vanilla-style crops, simple processing chai
 - NeoForge 21.1.x (developed against 21.1.235)
 - Java 21
 - Mod ID: `apoteket`
+
+## Features
+
+- Six plantable crops with standard Minecraft farmland, light, random-tick, and bonemeal behavior.
+- Six seed recipes so Survival players can obtain starter seeds.
+- Fresh and dried harvest items.
+- Furnace-based drying recipes.
+- Seven fictional consumables with vanilla status effects.
+- Norwegian and English translations.
+- JEI/EMI recipe visibility through standard Minecraft recipe types (no hard dependency).
+- Mekanism Energized Smelter compatibility through standard vanilla smelting recipes; Mekanism is optional.
+
+All processing recipes are abstract game mechanics, not real-world chemical procedures.
 
 ## Build
 

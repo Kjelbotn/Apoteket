@@ -36,6 +36,9 @@ public final class ModItems {
     public static final DeferredItem<Item> DRIED_DREAMLEAF = simple("dried_dreamleaf");
     public static final DeferredItem<Item> DRIED_MOONCAP = simple("dried_mooncap");
 
+    // Intermediate game item: it must be dried in a furnace before it becomes hashish.
+    public static final DeferredItem<Item> HASHISH_MIX = simple("hashish_mix");
+
     public static final DeferredItem<Item> MARIJUANA_JOINT = ITEMS.registerItem(
             "marijuana_joint", Item::new,
             new Item.Properties().stacksTo(16).food(food(

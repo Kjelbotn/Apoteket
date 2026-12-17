@@ -39,6 +39,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.DRIED_KHAT.get());
                         output.accept(ModItems.DRIED_DREAMLEAF.get());
                         output.accept(ModItems.DRIED_MOONCAP.get());
+                        output.accept(ModItems.HASHISH_MIX.get());
 
                         output.accept(ModItems.MARIJUANA_JOINT.get());
                         output.accept(ModItems.HASHISH.get());

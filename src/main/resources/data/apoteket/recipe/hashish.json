@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "category": "misc",
   "ingredients": [
     {
       "item": "apoteket:dried_cannabis"
@@ -9,7 +10,7 @@
     }
   ],
   "result": {
-    "id": "apoteket:hashish",
+    "id": "apoteket:hashish_mix",
     "count": 1
   }
 }
