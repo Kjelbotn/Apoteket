@@ -16,7 +16,7 @@ All six crops extend Minecraft's vanilla `CropBlock`:
 - Dreamleaf (fictional)
 - Mooncap (fictional)
 
-They use normal farmland placement, vanilla random-tick growth, vanilla light checks, and bonemeal. No irrigation, temperature, humidity, nutrient, or grow-light mechanics are added. Each crop has the normal 0–7 age property and drops its matching seed item when broken; mature crops also drop the harvest item.
+They use normal farmland placement, vanilla random-tick growth, vanilla light checks, and bonemeal. No irrigation, temperature, humidity, nutrient, or grow-light mechanics are added. Each crop has the normal 0–7 age property and drops its matching seed item when broken; mature crops also drop the harvest item. Each seed type also has a simple shapeless recipe using vanilla items, so Survival players can obtain the first seeds.
 
 ## Processing
 
@@ -66,7 +66,7 @@ The first visual pass now includes original 16x16 Apoteket pixel-art textures: f
 ## Implemented in 0.1.0
 
 - NeoForge workspace and mod metadata.
-- Six crop blocks and six plantable seed items.
+- Six crop blocks and six plantable seed items, with six starter-seed crafting recipes.
 - Fresh and dried harvest items.
 - Six furnace recipes.
 - Seven shapeless crafting recipes.
