@@ -34,12 +34,12 @@ public final class ClientVisualEffects {
         int height = minecraft.getWindow().getGuiScaledHeight();
         long time = Util.getMillis();
 
-        if (player.hasEffect(ModEffects.HEAVY_VEIL.get())) {
+        if (player.hasEffect(ModEffects.HEAVY_VEIL)) {
             // Deep violet shadow, with a slow breathing pulse.
             float pulse = wave(time, 2400L);
             fill(graphics, width, height, 0x34251D35 + (int) (pulse * 0x08000000L));
             fillEdges(graphics, width, height, 0x3020182A);
-        } else if (player.hasEffect(ModEffects.PRISMATIC_DRIFT.get())) {
+        } else if (player.hasEffect(ModEffects.PRISMATIC_DRIFT)) {
             // Slowly drifting hue instead of a harsh flashing/strobe effect.
             float phase = (time % 9000L) / 9000.0F;
             int red = (int) (120 + 75 * Math.sin(phase * Math.PI * 2.0));
@@ -47,23 +47,23 @@ public final class ClientVisualEffects {
             int blue = (int) (145 + 75 * Math.sin((phase + 0.66F) * Math.PI * 2.0));
             fill(graphics, width, height, argb(34, red, green, blue));
             fillEdges(graphics, width, height, 0x181A0E24);
-        } else if (player.hasEffect(ModEffects.DREAMWEIGHT.get())) {
+        } else if (player.hasEffect(ModEffects.DREAMWEIGHT)) {
             fill(graphics, width, height, 0x30233355);
             fillEdges(graphics, width, height, 0x20202A48);
-        } else if (player.hasEffect(ModEffects.VERDANT_WARD.get())) {
+        } else if (player.hasEffect(ModEffects.VERDANT_WARD)) {
             // Signature hasj effect: a clear but translucent emerald-green cast.
             fill(graphics, width, height, 0x30368A43);
             fillEdges(graphics, width, height, 0x18305220);
-        } else if (player.hasEffect(ModEffects.OVERDRIVE.get())) {
+        } else if (player.hasEffect(ModEffects.OVERDRIVE)) {
             float pulse = wave(time, 1000L);
             fill(graphics, width, height, argb(18 + (int) (pulse * 12), 224, 72, 34));
             fillEdges(graphics, width, height, 0x22A52F1B);
-        } else if (player.hasEffect(ModEffects.EUPHORIA.get())) {
+        } else if (player.hasEffect(ModEffects.EUPHORIA)) {
             float pulse = wave(time, 3200L);
             fill(graphics, width, height, argb(14 + (int) (pulse * 8), 210, 82, 150));
-        } else if (player.hasEffect(ModEffects.KHAT_FOCUS.get())) {
+        } else if (player.hasEffect(ModEffects.KHAT_FOCUS)) {
             fill(graphics, width, height, 0x1C9A873A);
-        } else if (player.hasEffect(ModEffects.MELLOW_DRIFT.get())) {
+        } else if (player.hasEffect(ModEffects.MELLOW_DRIFT)) {
             fill(graphics, width, height, 0x1C527B45);
         }
     }
