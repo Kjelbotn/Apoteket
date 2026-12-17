@@ -16,7 +16,7 @@ All six crops extend Minecraft's vanilla `CropBlock`:
 - Dreamleaf (fictional)
 - Mooncap (fictional)
 
-They use normal farmland placement, vanilla random-tick growth, vanilla light checks, and bonemeal. The laboratory grow light supplies block light indoors; growth still follows vanilla crop rules. Custom humidity, temperature, nutrient, and accelerated-growth systems are not implemented yet. Each crop has the normal 0–7 age property and drops its matching seed item when broken; mature crops also drop the harvest item. Each seed type has a simple shapeless recipe using vanilla items, so Survival players can obtain the first seeds.
+They use normal farmland placement, vanilla random-tick growth, vanilla light checks, and bonemeal. The laboratory grow light supplies block light indoors; growth still follows vanilla crop rules. Custom humidity, temperature, nutrient, and accelerated-growth systems are not implemented yet. Each crop has the normal 0–7 age property and drops its matching seed item when broken; mature crops also drop the harvest item. Each seed type has a simple shapeless recipe using vanilla items, so Survival players can obtain the first seeds. Crops can also be planted directly on Laboratory Planter trays. Tray moisture slowly drains; crops on a fully dry tray pause growth until water is restored with a water bucket or sprinkler.
 
 ## Laboratory equipment
 
@@ -25,7 +25,7 @@ They use normal farmland placement, vanilla random-tick growth, vanilla light ch
 - Both blocks retain their existing registry IDs, can be crafted in Survival, drop themselves when broken, and are available in the RockThatDrugs creative tab.
 
 Laboratory systems:
-- Laboratory Planter: a low metal tray with moisture state. RockThatDrugs crops can be planted directly on it; sprinkler spray restores moisture.
+- Laboratory Planter: a low metal tray with a 0–7 moisture reserve and distinct dry/wet top textures. RockThatDrugs crops can be planted directly on it; moisture slowly drains, and crops pause when a tray reaches zero. A water bucket or sprinkler spray restores moisture.
 - Ventilation Unit: toggleable fan that emits visible cloud and smoke airflow particles in its facing direction.
 - Environmental Controller: scans a 9×5×9 room envelope and reports local block light, grow lights, ventilation units, sprinklers, water tanks, and planters.
 - Water Tank: 16,000 mB water storage exposed through NeoForge's standard block fluid capability.
@@ -48,7 +48,7 @@ The first art pass has been replaced with a more botanically grounded 32×32 pix
 
 All plants use four 32×32 transparent sprite textures mapped across the vanilla CropBlock age states. The item art is also 32×32, with separate icons for seeds, raw harvests, dried materials, intermediate mixture, and finished products. The palette is restrained and shaded to look natural while staying compatible with Minecraft's pixel-art style.
 
-Plant models continue to use Minecraft cross-crop geometry; the crop growth, farmland placement, random ticks, light checks, and bonemeal behavior are unchanged.
+Plant models continue to use Minecraft cross-crop geometry. Vanilla farmland retains normal growth behavior; crops on a Lab Planter additionally require a non-zero moisture reserve.
 
 ## Processing
 

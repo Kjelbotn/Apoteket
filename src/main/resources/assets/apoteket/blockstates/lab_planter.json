@@ -1,28 +1,28 @@
 {
   "variants": {
     "moisture=0": {
-      "model": "apoteket:block/lab_planter"
+      "model": "apoteket:block/lab_planter_dry"
     },
     "moisture=1": {
-      "model": "apoteket:block/lab_planter"
+      "model": "apoteket:block/lab_planter_dry"
     },
     "moisture=2": {
-      "model": "apoteket:block/lab_planter"
+      "model": "apoteket:block/lab_planter_dry"
     },
     "moisture=3": {
-      "model": "apoteket:block/lab_planter"
+      "model": "apoteket:block/lab_planter_wet"
     },
     "moisture=4": {
-      "model": "apoteket:block/lab_planter"
+      "model": "apoteket:block/lab_planter_wet"
     },
     "moisture=5": {
-      "model": "apoteket:block/lab_planter"
+      "model": "apoteket:block/lab_planter_wet"
     },
     "moisture=6": {
-      "model": "apoteket:block/lab_planter"
+      "model": "apoteket:block/lab_planter_wet"
     },
     "moisture=7": {
-      "model": "apoteket:block/lab_planter"
+      "model": "apoteket:block/lab_planter_wet"
     }
   }
 }

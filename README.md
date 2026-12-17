@@ -1,10 +1,10 @@
 # RockThatDrugs
 
-RockThatDrugs is a lightweight Minecraft 1.21.1 NeoForge mod with vanilla-style crops, simple processing chains, fictional consumables, and gameplay status effects.
+RockThatDrugs is a Minecraft 1.21.1 NeoForge mod with botanical crops, a modular indoor laboratory, abstract processing chains, fictional consumables, and custom gameplay status effects.
 
 ## Current status
 
-**Version 1.1.0.** The project builds and packages through GitHub Actions. It includes original 32×32 transparent PNG textures for all six crop families and registered seed, harvest, dried-material, intermediate, and finished-product items. Full in-game client and dedicated-server verification is still pending.
+**Version 1.1.0.** The project builds and packages through GitHub Actions. Full playtesting in a Minecraft client and dedicated server remains a separate verification step.
 
 ## Target platform
 
@@ -15,28 +15,27 @@ RockThatDrugs is a lightweight Minecraft 1.21.1 NeoForge mod with vanilla-style 
 
 ## Features
 
-- Six plantable crops with standard Minecraft farmland, light, random-tick, and bonemeal behavior.
-- Six seed recipes so Survival players can obtain starter seeds.
-- Fresh and dried harvest items.
-- Furnace-based drying recipes.
-- Custom laboratory workbench with its own 3×3 crafting interaction and dedicated menu title.
-- LED-spectrum grow-light panel with a custom 3D model, light diffuser, level-15 light emission, and a reduced physical profile.
+- Six plantable crops with vanilla farmland support.
+- Six starter-seed recipes, harvest items, and dried ingredients.
+- Laboratory Planter trays with visible dry/wet states. Water them with a water bucket or automatic sprinkler; crops on a fully dry tray pause growth until watered.
+- Laboratory Grow Light and a separate Laboratory Bench with its own 3×3 crafting interaction.
+- Ventilation Unit with toggleable fan and visible airflow particles.
+- Environmental Controller that scans and reports nearby laboratory equipment and block light.
+- Water Tanks, directional Water Pumps, and Sprinklers using standard NeoForge fluid capabilities.
+- Mekanism Mechanical Pipes can connect to the fluid handlers; Mekanism is optional and is not a required dependency.
+- Four-slot Drying Rack with visible hanging items and timed drying. Furnace recipes remain available as an alternative.
 - Eight fictional consumables with vanilla and eight original signature status effects.
-- Laboratory Planter, ventilator with visible airflow, Environmental Controller, water tank, pump, and sprinkler.
-- Four-slot Drying Rack with visible hanging items and timed drying.
-- Standard NeoForge fluid capabilities so Mekanism Mechanical Pipes can connect without Mekanism being required.
-- Client-side visual treatments for custom effects, including emerald tint, deep-violet haze, warm overdrive pulse, and slow prismatic hue drift.
+- Client-side visual treatments for signature effects, including emerald tint, deep-violet haze, warm overdrive pulse, and slow prismatic hue drift.
 - Norwegian and English translations.
 - JEI/EMI recipe visibility through standard Minecraft recipe types (no hard dependency).
 - Mekanism Energized Smelter compatibility through standard vanilla smelting recipes; Mekanism is optional.
 
-## Visual rework
+## Visual direction
 
-- 32×32 transparent pixel-art textures, designed to remain crisp at Minecraft scale.
-- Four distinct growth-stage textures for each plant.
-- Plant silhouettes take cues from real botanical features: cannabis' serrated leaf clusters, coca's smoother oval leaves, poppy flowers and seed capsules, and khat's woody stems and oval foliage.
-- Dreamleaf and Mooncap remain fictional species, but share the same grounded botanical art direction.
-- Seeds, fresh harvests, dried ingredients, intermediate items, and finished products have individual icons.
+- 32×32 transparent pixel-art textures designed for Minecraft scale.
+- Four growth-stage textures for each plant.
+- Botanical silhouettes distinguish cannabis, coca, poppy, and khat; Dreamleaf and Mooncap are fictional plants with the same grounded art direction.
+- Individual item icons for seeds, raw harvests, dried ingredients, intermediate products, finished products, and laboratory equipment.
 
 All processing recipes are abstract game mechanics, not real-world chemical procedures.
 

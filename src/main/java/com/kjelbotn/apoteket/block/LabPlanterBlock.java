@@ -2,19 +2,27 @@ package com.kjelbotn.apoteket.block;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.server.level.ServerLevel;
 
+/** A shallow grow tray with a simple moisture reserve. */
 public final class LabPlanterBlock extends Block {
     public static final MapCodec<LabPlanterBlock> CODEC = simpleCodec(LabPlanterBlock::new);
     public static final IntegerProperty MOISTURE = IntegerProperty.create("moisture", 0, 7);
@@ -40,6 +48,18 @@ public final class LabPlanterBlock extends Block {
         if (moisture > 0 && random.nextInt(5) == 0) {
             level.setBlock(pos, state.setValue(MOISTURE, moisture - 1), 2);
         }
+    }
+
+    @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (!stack.is(Items.WATER_BUCKET) || state.getValue(MOISTURE) >= 7) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (!level.isClientSide) {
+            level.setBlock(pos, state.setValue(MOISTURE, 7), 3);
+            if (!player.getAbilities().instabuild) player.setItemInHand(hand, new ItemStack(Items.BUCKET));
+            level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.9F, 1.0F);
+        }
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
     public static void water(Level level, BlockPos pos) {
