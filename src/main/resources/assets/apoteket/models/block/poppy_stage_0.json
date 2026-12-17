@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "minecraft:block/beetroots_stage_0"
+    "cross": "apoteket:block/plants/poppy_stage_0"
   }
 }

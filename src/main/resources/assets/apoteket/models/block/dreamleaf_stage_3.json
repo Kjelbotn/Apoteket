@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "minecraft:block/torchflower_crop_stage_1"
+    "cross": "apoteket:block/plants/dreamleaf_stage_3"
   }
 }

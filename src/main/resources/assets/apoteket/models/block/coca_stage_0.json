@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "minecraft:block/carrots_stage_0"
+    "cross": "apoteket:block/plants/coca_stage_0"
   }
 }

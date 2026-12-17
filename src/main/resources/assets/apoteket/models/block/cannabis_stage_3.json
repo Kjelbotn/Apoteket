@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "minecraft:block/wheat_stage_3"
+    "cross": "apoteket:block/plants/cannabis_stage_3"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "minecraft:block/potatoes_stage_1"
+    "cross": "apoteket:block/plants/khat_stage_1"
   }
 }
