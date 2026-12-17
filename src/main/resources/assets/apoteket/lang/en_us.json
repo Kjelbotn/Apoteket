@@ -37,5 +37,21 @@
   "item.apoteket.heroin": "Heroin",
   "item.apoteket.khat_bundle": "Khat Bundle",
   "item.apoteket.ecstasy": "Ecstasy",
-  "item.apoteket.lsd": "LSD"
+  "item.apoteket.lsd": "LSD",
+  "effect.apoteket.mellow_drift": "Mellow Drift",
+  "effect.apoteket.mellow_drift.description": "Reduces movement and attack speed.",
+  "effect.apoteket.verdant_ward": "Verdant Ward",
+  "effect.apoteket.verdant_ward.description": "Grants extra armor and knockback resistance.",
+  "effect.apoteket.overdrive": "Overdrive",
+  "effect.apoteket.overdrive.description": "Increases movement and attack speed.",
+  "effect.apoteket.dreamweight": "Dreamweight",
+  "effect.apoteket.dreamweight.description": "A heavy haze reduces movement and attack speed.",
+  "effect.apoteket.heavy_veil": "Heavy Veil",
+  "effect.apoteket.heavy_veil.description": "Greatly reduces movement and attack speed.",
+  "effect.apoteket.khat_focus": "Khat Focus",
+  "effect.apoteket.khat_focus.description": "Increases pace and reaction speed.",
+  "effect.apoteket.euphoria": "Euphoria",
+  "effect.apoteket.euphoria.description": "A brief boost to movement and attack speed.",
+  "effect.apoteket.prismatic_drift": "Prismatic Drift",
+  "effect.apoteket.prismatic_drift.description": "Disrupts coordination and sensory perception."
 }

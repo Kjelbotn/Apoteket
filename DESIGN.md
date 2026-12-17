@@ -66,19 +66,19 @@ Initial consumable items:
 - Ecstasy
 - LSD
 
-They use vanilla food-consumption support and vanilla MobEffects only. The effect combinations and durations are gameplay balancing values, not statements about real pharmacology.
+They use vanilla food-consumption support, vanilla MobEffects, and eight custom signature effects. All custom effects are game abstractions using temporary attribute modifiers; they are not simulations of real pharmacology.
 
-Current effect profile (simplified gameplay analogies):
-- Marijuana Joint: Slowness, Nausea, and Hunger to represent impaired coordination/perception and increased appetite.
-- Hashish: stronger Slowness, Nausea, and Hunger as a more concentrated cannabis-style item.
-- Cocaine: Speed II and Haste I for stimulation, with brief Nausea as a negative side effect.
-- Opium: Slowness II, Weakness, Nausea, and Resistance as a simplified pain-relief analogy.
-- Heroin: Slowness II, Weakness II, Nausea, and brief Darkness to represent strong sedation and clouded awareness. Vanilla effects do not model slowed breathing or overdose.
-- Khat Bundle: Speed and Haste for increased alertness and energy, with brief Nausea.
-- Ecstasy: Speed, Haste, and Nausea; vanilla effects cannot directly represent empathy or emotional closeness.
-- LSD: Night Vision, Nausea, and very brief Blindness as an imperfect stand-in for altered visual perception.
+Signature effect profiles (simplified gameplay analogies):
+- Marijuana Joint: Mellow Drift reduces movement and attack speed; brief Nausea and Hunger are secondary effects.
+- Hashish: Verdant Ward grants +4 armor and +0.15 knockback resistance; brief Slowness balances the defensive effect.
+- Cocaine: Overdrive increases movement speed by 12% and attack speed by 18%, with brief Nausea and Weakness as drawbacks.
+- Opium: Dreamweight reduces movement speed by 18% and attack speed by 15%, with brief Nausea.
+- Heroin: Heavy Veil reduces movement speed by 28% and attack speed by 22%; Weakness II and brief Darkness are additional debuffs. This does not model respiratory depression or overdose.
+- Khat Bundle: Khat Focus increases movement speed by 5% and attack speed by 10%; Haste and Hunger are secondary effects.
+- Ecstasy: Euphoria increases movement and attack speed by 8%; Jump Boost and Nausea add a short-lived secondary profile.
+- LSD: Prismatic Drift slightly reduces movement and attack speed; Night Vision, Nausea, and brief Blindness provide the visual/sensory gameplay theme.
 
-These are intentionally broad game abstractions. Vanilla effects cannot accurately model increased heart rate, overheating, respiratory depression, appetite suppression, empathy, or complex hallucinations.
+These are broad game abstractions. Effects, amplifiers, and durations are balance values and not claims about pharmacology.
 
 Durations can be balanced after in-game testing.
 
@@ -89,14 +89,15 @@ Durations can be balanced after in-game testing.
 - Mekanism is optional. Standard furnace recipes are usable by the Energized Smelter.
 - Crusher and Enrichment Chamber recipes are deferred until a dedicated optional integration can be validated against a specific Mekanism build.
 
-## Implemented in 1.0.3
+## Implemented in 1.0.4
 
 - NeoForge workspace and mod metadata.
 - Six crop blocks and six plantable seed items with six starter-seed crafting recipes.
 - Fresh and dried harvest items.
 - Seven furnace recipes, including the final hashish drying step.
 - Fourteen shapeless crafting recipes: six starter-seed recipes and eight product recipes.
-- Eight consumable items with distinct vanilla effect combinations, including heroin.
+- Eight consumable items with individual mixes of vanilla effects and original named status effects.
+- Eight custom MobEffects registered through NeoForge, each with an individual icon, localized name/description, and attribute modifiers.
 - Creative tab and Norwegian / English translations.
 - Custom laboratory block geometry, dedicated 32×32 pixel textures, block/item models, and Survival recipes.
 - Explicit Laboratory Bench menu interaction and dedicated menu title.

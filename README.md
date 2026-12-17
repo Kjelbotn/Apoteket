@@ -4,7 +4,7 @@ RockThatDrugs is a lightweight Minecraft 1.21.1 NeoForge mod with vanilla-style 
 
 ## Current status
 
-**Version 1.0.3.** The project builds and packages through GitHub Actions. It includes original 32×32 transparent PNG textures for all six crop families and registered seed, harvest, dried-material, intermediate, and finished-product items. Full in-game client and dedicated-server verification is still pending.
+**Version 1.0.4.** The project builds and packages through GitHub Actions. It includes original 32×32 transparent PNG textures for all six crop families and registered seed, harvest, dried-material, intermediate, and finished-product items. Full in-game client and dedicated-server verification is still pending.
 
 ## Target platform
 
@@ -21,7 +21,7 @@ RockThatDrugs is a lightweight Minecraft 1.21.1 NeoForge mod with vanilla-style 
 - Furnace-based drying recipes.
 - Custom laboratory workbench with its own 3×3 crafting interaction and dedicated menu title.
 - LED-spectrum grow-light panel with a custom 3D model, light diffuser, level-15 light emission, and a reduced physical profile.
-- Eight fictional consumables with vanilla status effects.
+- Eight fictional consumables with vanilla and eight original signature status effects.
 - Norwegian and English translations.
 - JEI/EMI recipe visibility through standard Minecraft recipe types (no hard dependency).
 - Mekanism Energized Smelter compatibility through standard vanilla smelting recipes; Mekanism is optional.

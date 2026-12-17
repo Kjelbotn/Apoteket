@@ -37,5 +37,21 @@
   "item.apoteket.heroin": "Heroin",
   "item.apoteket.khat_bundle": "Khatbunt",
   "item.apoteket.ecstasy": "Ecstasy",
-  "item.apoteket.lsd": "LSD"
+  "item.apoteket.lsd": "LSD",
+  "effect.apoteket.mellow_drift": "Dempet svev",
+  "effect.apoteket.mellow_drift.description": "Senker bevegelses- og angrepshastigheten.",
+  "effect.apoteket.verdant_ward": "Verdant Ward",
+  "effect.apoteket.verdant_ward.description": "Gir ekstra rustning og motstand mot tilbakeslag.",
+  "effect.apoteket.overdrive": "Overdrive",
+  "effect.apoteket.overdrive.description": "Øker bevegelses- og angrepshastigheten.",
+  "effect.apoteket.dreamweight": "Drømmetyngde",
+  "effect.apoteket.dreamweight.description": "Tynget kropp gir lavere bevegelses- og angrepshastighet.",
+  "effect.apoteket.heavy_veil": "Tungt slør",
+  "effect.apoteket.heavy_veil.description": "Kraftig redusert bevegelses- og angrepshastighet.",
+  "effect.apoteket.khat_focus": "Khatfokus",
+  "effect.apoteket.khat_focus.description": "Øker tempo og reaksjonshastighet.",
+  "effect.apoteket.euphoria": "Eufori",
+  "effect.apoteket.euphoria.description": "Gir et kortvarig løft i bevegelses- og angrepshastighet.",
+  "effect.apoteket.prismatic_drift": "Prismatisk svev",
+  "effect.apoteket.prismatic_drift.description": "Forstyrrer koordinasjon og sanseinntrykk."
 }
