@@ -33,6 +33,10 @@ public final class WaterTankBlockEntity extends BlockEntity {
     public int getCapacity() { return tank.getCapacity(); }
     public int getFillPercent() { return LaboratoryMath.percent(getAmount(), getCapacity()); }
 
+    /**
+     * The client only needs a block update when the visible 2,000 mB band
+     * changes. The exact amount is still saved in the block entity every time.
+     */
     private void updateLevelState() {
         if (level == null || level.isClientSide || isRemoved()) return;
 
@@ -42,8 +46,6 @@ public final class WaterTankBlockEntity extends BlockEntity {
         if (current.hasProperty(WaterTankBlock.FILL_LEVEL)
                 && current.getValue(WaterTankBlock.FILL_LEVEL) != fillLevel) {
             level.setBlock(worldPosition, current.setValue(WaterTankBlock.FILL_LEVEL, fillLevel), 3);
-        } else {
-            level.sendBlockUpdated(worldPosition, current, current, 3);
         }
     }
 

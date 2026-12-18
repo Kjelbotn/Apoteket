@@ -21,10 +21,18 @@ public final class WaterPumpBlockEntity extends BlockEntity {
     public static final int TRANSFER_PER_CYCLE = 250;
     public static final int CYCLE_TICKS = 10;
 
+    private boolean batchingFluidChanges;
+    private boolean fluidSyncPending;
+
     private final FluidTank tank = new FluidTank(CAPACITY, stack -> stack.is(Fluids.WATER)) {
         @Override
         protected void onContentsChanged() {
-            sync();
+            if (batchingFluidChanges) {
+                fluidSyncPending = true;
+                setChanged();
+            } else {
+                sync();
+            }
         }
     };
 
@@ -54,14 +62,25 @@ public final class WaterPumpBlockEntity extends BlockEntity {
         // The capability face is the face looking toward the pump.
         IFluidHandler input = level.getCapability(
                 Capabilities.FluidHandler.BLOCK, inputPos, facing);
-        if (input != null && pump.tank.getFluidAmount() < CAPACITY) {
-            FluidUtil.tryFluidTransfer(pump.tank, input, TRANSFER_PER_CYCLE, true);
-        }
-
         IFluidHandler output = level.getCapability(
                 Capabilities.FluidHandler.BLOCK, outputPos, facing.getOpposite());
-        if (output != null && pump.tank.getFluidAmount() > 0) {
-            FluidUtil.tryFluidTransfer(output, pump.tank, TRANSFER_PER_CYCLE, true);
+
+        // Pull and push are one logical pump cycle. Batch the two tank callbacks
+        // so a full pass-through transfer emits one client update, not two.
+        pump.batchingFluidChanges = true;
+        try {
+            if (input != null && pump.tank.getFluidAmount() < CAPACITY) {
+                FluidUtil.tryFluidTransfer(pump.tank, input, TRANSFER_PER_CYCLE, true);
+            }
+            if (output != null && pump.tank.getFluidAmount() > 0) {
+                FluidUtil.tryFluidTransfer(output, pump.tank, TRANSFER_PER_CYCLE, true);
+            }
+        } finally {
+            pump.batchingFluidChanges = false;
+            if (pump.fluidSyncPending) {
+                pump.fluidSyncPending = false;
+                pump.sync();
+            }
         }
     }
 
