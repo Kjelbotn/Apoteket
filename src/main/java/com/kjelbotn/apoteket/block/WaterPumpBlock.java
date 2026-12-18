@@ -1,6 +1,7 @@
 package com.kjelbotn.apoteket.block;
 
 import com.kjelbotn.apoteket.registry.ModBlockEntities;
+import com.kjelbotn.apoteket.util.LaboratoryMath;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -74,7 +75,7 @@ public final class WaterPumpBlock extends BaseEntityBlock {
                     "message.apoteket.pump_level",
                     pump.getAmount(),
                     pump.getCapacity(),
-                    Math.round(pump.getAmount() * 100.0F / pump.getCapacity())
+                    LaboratoryMath.percent(pump.getAmount(), pump.getCapacity())
             ), true);
             return InteractionResult.CONSUME;
         }

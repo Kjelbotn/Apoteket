@@ -1,6 +1,7 @@
 package com.kjelbotn.apoteket.block;
 
 import com.kjelbotn.apoteket.registry.ModBlocks;
+import com.kjelbotn.apoteket.util.LaboratoryMath;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -27,9 +28,13 @@ public final class EnvironmentalControllerBlock extends Block {
         int activeVents = 0;
         int lights = 0;
         int sprinklers = 0;
+        int readySprinklers = 0;
+        int pumps = 0;
+        int activePumps = 0;
         int tanks = 0;
         int dryingRacks = 0;
         int storedWater = 0;
+        int totalCapacity = 0;
         int blockLight = level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, pos.above());
 
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
@@ -40,6 +45,7 @@ public final class EnvironmentalControllerBlock extends Block {
                     if (!level.hasChunkAt(cursor)) continue;
 
                     BlockState nearby = level.getBlockState(cursor);
+
                     if (nearby.is(ModBlocks.LAB_PLANTER.get())) {
                         planters++;
                         if (nearby.getValue(LabPlanterBlock.MOISTURE) > 0) wetPlanters++;
@@ -49,28 +55,43 @@ public final class EnvironmentalControllerBlock extends Block {
                         if (nearby.getValue(VentilationBlock.ACTIVE)) activeVents++;
                     }
                     if (nearby.is(ModBlocks.LAB_GROW_LIGHT.get())) lights++;
-                    if (nearby.is(ModBlocks.SPRINKLER.get())) sprinklers++;
                     if (nearby.is(ModBlocks.WATER_TANK.get())) {
                         tanks++;
-                        if (level.getBlockEntity(cursor) instanceof WaterTankBlockEntity tank) storedWater += tank.getAmount();
+                        if (level.getBlockEntity(cursor) instanceof WaterTankBlockEntity tank) {
+                            storedWater += tank.getAmount();
+                            totalCapacity += tank.getCapacity();
+                        }
                     }
-                    if (nearby.is(ModBlocks.WATER_PUMP.get())
-                            && level.getBlockEntity(cursor) instanceof WaterPumpBlockEntity pump) {
-                        storedWater += pump.getAmount();
+                    if (nearby.is(ModBlocks.WATER_PUMP.get())) {
+                        pumps++;
+                        if (nearby.getValue(WaterPumpBlock.ACTIVE)) activePumps++;
+                        if (level.getBlockEntity(cursor) instanceof WaterPumpBlockEntity pump) {
+                            storedWater += pump.getAmount();
+                            totalCapacity += pump.getCapacity();
+                        }
                     }
-                    if (nearby.is(ModBlocks.SPRINKLER.get())
-                            && level.getBlockEntity(cursor) instanceof SprinklerBlockEntity sprinkler) {
-                        storedWater += sprinkler.getAmount();
+                    if (nearby.is(ModBlocks.SPRINKLER.get())) {
+                        sprinklers++;
+                        if (level.getBlockEntity(cursor) instanceof SprinklerBlockEntity sprinkler) {
+                            if (sprinkler.isPressurized()) readySprinklers++;
+                            storedWater += sprinkler.getAmount();
+                            totalCapacity += sprinkler.getCapacity();
+                        }
                     }
                     if (nearby.is(ModBlocks.DRYING_RACK.get())) dryingRacks++;
                 }
             }
         }
 
+        int dryPlanters = planters - wetPlanters;
+        int waterPercent = LaboratoryMath.percent(storedWater, totalCapacity);
         player.displayClientMessage(Component.translatable(
                 "message.apoteket.environment_report",
-                blockLight, lights, activeVents, vents, planters, wetPlanters,
-                sprinklers, tanks, storedWater, dryingRacks
+                blockLight, lights, activeVents, vents,
+                planters, wetPlanters, dryPlanters,
+                sprinklers, readySprinklers,
+                pumps, activePumps, tanks,
+                storedWater, totalCapacity, waterPercent, dryingRacks
         ), false);
         return InteractionResult.CONSUME;
     }

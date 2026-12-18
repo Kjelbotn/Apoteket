@@ -17,11 +17,12 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 public final class SprinklerBlockEntity extends BlockEntity {
     public static final int CAPACITY = 2_000;
-    private static final int WATER_PER_CYCLE = 50;
-    private static final int CYCLE_TICKS = 80;
+    public static final int WATER_PER_CYCLE = 50;
+    public static final int CYCLE_TICKS = 80;
 
     private final FluidTank tank = new FluidTank(CAPACITY, stack -> stack.is(Fluids.WATER)) {
-        @Override protected void onContentsChanged() {
+        @Override
+        protected void onContentsChanged() {
             setChanged();
             sync();
         }
@@ -34,9 +35,13 @@ public final class SprinklerBlockEntity extends BlockEntity {
     public IFluidHandler getFluidHandler() { return tank; }
     public int getAmount() { return tank.getFluidAmount(); }
     public int getCapacity() { return tank.getCapacity(); }
+    public int getFillPercent() {
+        return getCapacity() <= 0 ? 0 : (int) Math.round(getAmount() * 100.0D / getCapacity());
+    }
+    public boolean isPressurized() { return tank.getFluidAmount() >= WATER_PER_CYCLE; }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, SprinklerBlockEntity sprinkler) {
-        if (!(level instanceof ServerLevel serverLevel) || sprinkler.tank.getFluidAmount() < WATER_PER_CYCLE) return;
+        if (!(level instanceof ServerLevel serverLevel) || !sprinkler.isPressurized()) return;
 
         long time = level.getGameTime();
 
@@ -57,16 +62,17 @@ public final class SprinklerBlockEntity extends BlockEntity {
                 double x = pos.getX() + 0.5 + nx * 0.38;
                 double y = pos.getY() + 0.82;
                 double z = pos.getZ() + 0.5 + nz * 0.38;
-                serverLevel.sendParticles(ParticleTypes.SPLASH, x, y, z, 0, nx * 0.11, 0.075, nz * 0.11, 1.0);
-                serverLevel.sendParticles(ParticleTypes.FALLING_WATER, x, y, z, 1, 0.015, 0.015, 0.015, 0.015);
+                serverLevel.sendParticles(ParticleTypes.SPLASH, x, y, z, 0,
+                        nx * 0.11, 0.075, nz * 0.11, 1.0);
+                serverLevel.sendParticles(ParticleTypes.FALLING_WATER, x, y, z, 1,
+                        0.015, 0.015, 0.015, 0.015);
             }
         }
 
-        // 50 mB per four seconds; the tank stores exactly two buckets.
+        // One measured irrigation pulse per four seconds.
         if (time % CYCLE_TICKS == 0) {
             sprinkler.tank.drain(WATER_PER_CYCLE, IFluidHandler.FluidAction.EXECUTE);
             waterNearbyPlanters(level, pos);
-            sprinkler.setChanged();
         }
     }
 
@@ -92,21 +98,27 @@ public final class SprinklerBlockEntity extends BlockEntity {
         }
     }
 
-    @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("Water", tank.writeToNBT(registries, new CompoundTag()));
     }
 
-    @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        if (tag.contains("Water")) tank.readFromNBT(registries, tag.getCompound("Water"));
+        if (tag.contains("Water")) {
+            tank.readFromNBT(registries, tag.getCompound("Water"));
+        }
     }
 
-    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }
 
-    @Override public Packet<ClientGamePacketListener> getUpdatePacket() {
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 }

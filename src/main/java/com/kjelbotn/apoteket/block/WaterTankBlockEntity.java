@@ -1,12 +1,12 @@
 package com.kjelbotn.apoteket.block;
 
+import com.kjelbotn.apoteket.util.LaboratoryMath;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
@@ -31,16 +31,12 @@ public final class WaterTankBlockEntity extends BlockEntity {
     public IFluidHandler getFluidHandler() { return tank; }
     public int getAmount() { return tank.getFluidAmount(); }
     public int getCapacity() { return tank.getCapacity(); }
+    public int getFillPercent() { return LaboratoryMath.percent(getAmount(), getCapacity()); }
 
-    /**
-     * Eight visual bands make the window track the real 16,000 mB tank volume
-     * in 2,000 mB steps. The tank remains a normal NeoForge fluid handler.
-     */
     private void updateLevelState() {
         if (level == null || level.isClientSide || isRemoved()) return;
 
-        int amount = tank.getFluidAmount();
-        int fillLevel = amount == 0 ? 0 : Math.min(8, (amount * 8 + CAPACITY - 1) / CAPACITY);
+        int fillLevel = LaboratoryMath.tankFillLevel(tank.getFluidAmount(), CAPACITY);
         BlockState current = level.getBlockState(worldPosition);
 
         if (current.hasProperty(WaterTankBlock.FILL_LEVEL)

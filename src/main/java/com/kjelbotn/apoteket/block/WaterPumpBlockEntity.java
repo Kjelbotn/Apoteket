@@ -4,6 +4,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -14,30 +17,82 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 public final class WaterPumpBlockEntity extends BlockEntity {
-    private final FluidTank tank = new FluidTank(4000, stack -> stack.is(Fluids.WATER)) {
-        @Override protected void onContentsChanged() { setChanged(); }
+    public static final int CAPACITY = 4_000;
+    public static final int TRANSFER_PER_CYCLE = 250;
+    public static final int CYCLE_TICKS = 10;
+
+    private final FluidTank tank = new FluidTank(CAPACITY, stack -> stack.is(Fluids.WATER)) {
+        @Override
+        protected void onContentsChanged() {
+            sync();
+        }
     };
 
-    public WaterPumpBlockEntity(BlockPos pos, BlockState state) { super(com.kjelbotn.apoteket.registry.ModBlockEntities.WATER_PUMP.get(), pos, state); }
+    public WaterPumpBlockEntity(BlockPos pos, BlockState state) {
+        super(com.kjelbotn.apoteket.registry.ModBlockEntities.WATER_PUMP.get(), pos, state);
+    }
+
     public IFluidHandler getFluidHandler() { return tank; }
     public int getAmount() { return tank.getFluidAmount(); }
     public int getCapacity() { return tank.getCapacity(); }
+    public int getFillPercent() {
+        if (getCapacity() <= 0) return 0;
+        return (int) Math.round(getAmount() * 100.0D / getCapacity());
+    }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, WaterPumpBlockEntity pump) {
-        if (level.isClientSide || !state.getValue(WaterPumpBlock.ACTIVE) || level.getGameTime() % 10 != 0) return;
+        if (level.isClientSide
+                || !state.getValue(WaterPumpBlock.ACTIVE)
+                || level.getGameTime() % CYCLE_TICKS != 0) {
+            return;
+        }
+
         Direction facing = state.getValue(WaterPumpBlock.FACING);
         BlockPos inputPos = pos.relative(facing.getOpposite());
         BlockPos outputPos = pos.relative(facing);
-        IFluidHandler input = level.getCapability(Capabilities.FluidHandler.BLOCK, inputPos, facing);
-        if (input != null && pump.tank.getFluidAmount() < pump.tank.getCapacity()) {
-            FluidUtil.tryFluidTransfer(pump.tank, input, 250, true);
+
+        // The capability face is the face looking toward the pump.
+        IFluidHandler input = level.getCapability(
+                Capabilities.FluidHandler.BLOCK, inputPos, facing);
+        if (input != null && pump.tank.getFluidAmount() < CAPACITY) {
+            FluidUtil.tryFluidTransfer(pump.tank, input, TRANSFER_PER_CYCLE, true);
         }
-        IFluidHandler output = level.getCapability(Capabilities.FluidHandler.BLOCK, outputPos, facing.getOpposite());
+
+        IFluidHandler output = level.getCapability(
+                Capabilities.FluidHandler.BLOCK, outputPos, facing.getOpposite());
         if (output != null && pump.tank.getFluidAmount() > 0) {
-            FluidUtil.tryFluidTransfer(output, pump.tank, 250, true);
+            FluidUtil.tryFluidTransfer(output, pump.tank, TRANSFER_PER_CYCLE, true);
         }
     }
 
-    @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) { super.saveAdditional(tag, registries); tag.put("Water", tank.writeToNBT(registries, new CompoundTag())); }
-    @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) { super.loadAdditional(tag, registries); if (tag.contains("Water")) tank.readFromNBT(registries, tag.getCompound("Water")); }
+    private void sync() {
+        setChanged();
+        if (level != null && !level.isClientSide && !isRemoved()) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("Water", tank.writeToNBT(registries, new CompoundTag()));
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        if (tag.contains("Water")) {
+            tank.readFromNBT(registries, tag.getCompound("Water"));
+        }
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
 }

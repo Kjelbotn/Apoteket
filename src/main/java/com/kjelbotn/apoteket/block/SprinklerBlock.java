@@ -62,7 +62,8 @@ public final class SprinklerBlock extends BaseEntityBlock {
             player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
                     "message.apoteket.sprinkler_level",
                     sprinkler.getAmount(),
-                    sprinkler.getCapacity()
+                    sprinkler.getCapacity(),
+                    sprinkler.getFillPercent()
             ), true);
         }
         return InteractionResult.CONSUME;
