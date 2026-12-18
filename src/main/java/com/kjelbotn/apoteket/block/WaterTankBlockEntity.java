@@ -21,6 +21,7 @@ public final class WaterTankBlockEntity extends BlockEntity {
         protected void onContentsChanged() {
             setChanged();
             updateLevelState();
+            sync();
         }
     };
 
@@ -45,7 +46,17 @@ public final class WaterTankBlockEntity extends BlockEntity {
 
         if (current.hasProperty(WaterTankBlock.FILL_LEVEL)
                 && current.getValue(WaterTankBlock.FILL_LEVEL) != fillLevel) {
-            level.setBlock(worldPosition, current.setValue(WaterTankBlock.FILL_LEVEL, fillLevel), 3);
+            level.setBlock(worldPosition, current.setValue(WaterTankBlock.FILL_LEVEL, fillLevel), 2);
+        }
+    }
+
+    /**
+     * The fill-level block state only changes every 2,000 mB, but fluid-container
+     * interactions also need the exact client-side amount between those bands.
+     */
+    private void sync() {
+        if (level != null && !level.isClientSide && !isRemoved()) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
         }
     }
 
