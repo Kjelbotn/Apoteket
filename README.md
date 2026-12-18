@@ -20,9 +20,9 @@ RockThatDrugs is a Minecraft 1.21.1 NeoForge mod with botanical crops, a modular
 - Laboratory Grow Light and a separate Laboratory Bench with a dedicated 3×3 crafting interaction.
 - Ventilation Unit with visible directional airflow. Drying Rack receives its speed bonus only when it is inside the active fan's forward airflow corridor.
 - Environmental Controller reports nearby equipment, wet and dry planters, vanilla farmland moisture, enabled pumps, pressurised sprinklers, and stored water against total installed capacity.
-- Water Tank stores exactly 16,000 mB (16 standard buckets). Its eight visual bands advance only after each complete 2,000 mB segment; right-click reports exact mB and percentage.
-- Water Pump has a 4,000 mB buffer, transfers 250 mB every 10 ticks from its intake side toward its discharge side, and synchronises buffer changes to clients.
-- Sprinkler stores 2,000 mB, consumes up to 50 mB every 80 ticks, rotates its two-nozzle head smoothly at 3 RPM while water remains, and waters vanilla farmland or Laboratory Planters in a four-block circular radius. Both the horizontal spray and falling water path must be unobstructed.
+- Water Tank stores exactly 16,000 mB (16 standard buckets). Its eight visual bands advance only after each complete 2,000 mB segment; right-click reports exact mB and percentage. Breaking the tank preserves its fluid contents in the dropped block item.
+- Water Pump has a 4,000 mB buffer, transfers 250 mB every 10 ticks from its intake side toward its discharge side, synchronises buffer changes to clients, and preserves its buffer when picked up.
+- Sprinkler stores 2,000 mB, consumes up to 50 mB every 80 ticks, rotates its two-nozzle head smoothly at 3 RPM while water remains, and waters vanilla farmland or Laboratory Planters in a four-block circular radius. Both the horizontal spray and falling water path must be unobstructed. Its stored water is preserved when picked up.
 - Four-slot Drying Rack visibly transitions harvested items from wet to dry. Base drying time is 2,400 ticks (2 minutes); an active, correctly directed nearby Ventilation Unit halves it to 1,200 ticks (1 minute).
 - Furnace drying recipes remain available as an alternative.
 
