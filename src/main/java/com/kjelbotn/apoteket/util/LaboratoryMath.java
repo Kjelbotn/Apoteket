@@ -74,7 +74,7 @@ public final class LaboratoryMath {
     /**
      * A two-nozzle sprinkler pulses every 80 ticks and completes one turn in
      * 400 ticks. Because the nozzles oppose one another, the five pulse angles
-     * cover the circle in 36-degree axis steps.
+     * cover the circle in 72-degree axis steps.
      */
     public static boolean isCoveredDuringSprinklerCycle(int dx, int dz, double halfAngle) {
         for (int pulse = 0; pulse < 5; pulse++) {
