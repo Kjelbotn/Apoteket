@@ -14,6 +14,8 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.Containers;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class DryingRackBlockEntity extends BlockEntity {
@@ -129,6 +131,20 @@ public final class DryingRackBlockEntity extends BlockEntity {
             }
         }
         return ItemStack.EMPTY;
+    }
+
+    /** Drops every stored item when the rack itself is broken or replaced. */
+    public void dropContents() {
+        if (level == null || level.isClientSide) return;
+        for (int slot = 0; slot < SLOT_COUNT; slot++) {
+            ItemStack stack = items.get(slot);
+            if (!stack.isEmpty()) {
+                Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(),
+                        worldPosition.getZ(), stack);
+                items.set(slot, ItemStack.EMPTY);
+                progress[slot] = 0;
+            }
+        }
     }
 
     public ItemStack getItem(int slot) { return items.get(slot); }
