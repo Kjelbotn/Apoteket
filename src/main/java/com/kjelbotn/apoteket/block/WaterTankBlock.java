@@ -23,7 +23,7 @@ import net.neoforged.neoforge.fluids.FluidUtil;
 
 public final class WaterTankBlock extends BaseEntityBlock {
     public static final MapCodec<WaterTankBlock> CODEC = simpleCodec(WaterTankBlock::new);
-    public static final IntegerProperty FILL_LEVEL = IntegerProperty.create("fill_level", 0, 4);
+    public static final IntegerProperty FILL_LEVEL = IntegerProperty.create("fill_level", 0, 8);
 
     public WaterTankBlock(Properties properties) {
         super(properties);
@@ -32,12 +32,23 @@ public final class WaterTankBlock extends BaseEntityBlock {
 
     @Override public MapCodec<? extends WaterTankBlock> codec() { return CODEC; }
     @Override protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) { builder.add(FILL_LEVEL); }
-    @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new WaterTankBlockEntity(pos, state); }
-    @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) { return null; }
+
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
+        builder.add(FILL_LEVEL);
+    }
+
+    @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new WaterTankBlockEntity(pos, state);
+    }
+
+    @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return null;
+    }
 
     @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection())) return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection())) {
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
@@ -45,7 +56,12 @@ public final class WaterTankBlock extends BaseEntityBlock {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof WaterTankBlockEntity tank) {
-            player.displayClientMessage(Component.translatable("message.apoteket.tank_level", tank.getAmount(), tank.getCapacity()), true);
+            player.displayClientMessage(Component.translatable(
+                    "message.apoteket.tank_level",
+                    tank.getAmount(),
+                    tank.getCapacity(),
+                    Math.round(tank.getAmount() * 100.0F / tank.getCapacity())
+            ), true);
         }
         return InteractionResult.CONSUME;
     }

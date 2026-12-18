@@ -1,0 +1,6 @@
+{
+  "parent": "apoteket:block/water_pump_base",
+  "textures": {
+    "front": "apoteket:block/water_pump_front_inactive"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "apoteket:block/ventilation_unit_on",
+  "textures": {
+    "front": "apoteket:block/ventilation_front_inactive"
+  }
+}

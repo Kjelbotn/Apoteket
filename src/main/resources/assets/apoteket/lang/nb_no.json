@@ -72,8 +72,11 @@
   "message.apoteket.ventilation_off": "Ventilasjon deaktivert",
   "message.apoteket.pump_on": "Vannpumpen er aktiv",
   "message.apoteket.pump_off": "Vannpumpen er deaktivert",
-  "message.apoteket.tank_level": "Vanntank: %s / %s mB",
+  "message.apoteket.tank_level": "Vanntank: %s / %s mB (%s%%)",
   "message.apoteket.sprinkler_level": "Sprinkler: %s / %s mB",
-  "message.apoteket.environment_report": "Miljørapport — lys %s/15 · vekstlys %s · ventilasjon %s · sprinklere %s · tanker %s · plantebrett %s",
-  "message.apoteket.rack_status": "Tørkestativ: %s/%s plasser opptatt · %s ferdig tørket"
+  "message.apoteket.environment_report": "Miljørapport — lys %s/15 · vekstlys %s · aktive vifter %s/%s · plantebrett %s (%s fuktige) · sprinklere %s · tanker %s · vann lagret %s mB · tørkestativ %s",
+  "message.apoteket.rack_status": "Tørkestativ: %s/%s plasser opptatt · %s ferdig · %s",
+  "message.apoteket.pump_level": "Pumpebuffer: %s / %s mB (%s%%)",
+  "message.apoteket.rack_ventilated": "Ventilasjonsboost: aktiv",
+  "message.apoteket.rack_normal": "Ventilasjonsboost: av"
 }

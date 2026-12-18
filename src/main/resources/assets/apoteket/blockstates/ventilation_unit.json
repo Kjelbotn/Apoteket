@@ -1,35 +1,35 @@
 {
   "variants": {
     "active=false,facing=north": {
-      "model": "apoteket:block/ventilation_unit",
+      "model": "apoteket:block/ventilation_unit_off",
       "y": 0
     },
     "active=false,facing=east": {
-      "model": "apoteket:block/ventilation_unit",
+      "model": "apoteket:block/ventilation_unit_off",
       "y": 90
     },
     "active=false,facing=south": {
-      "model": "apoteket:block/ventilation_unit",
+      "model": "apoteket:block/ventilation_unit_off",
       "y": 180
     },
     "active=false,facing=west": {
-      "model": "apoteket:block/ventilation_unit",
+      "model": "apoteket:block/ventilation_unit_off",
       "y": 270
     },
     "active=true,facing=north": {
-      "model": "apoteket:block/ventilation_unit",
+      "model": "apoteket:block/ventilation_unit_on",
       "y": 0
     },
     "active=true,facing=east": {
-      "model": "apoteket:block/ventilation_unit",
+      "model": "apoteket:block/ventilation_unit_on",
       "y": 90
     },
     "active=true,facing=south": {
-      "model": "apoteket:block/ventilation_unit",
+      "model": "apoteket:block/ventilation_unit_on",
       "y": 180
     },
     "active=true,facing=west": {
-      "model": "apoteket:block/ventilation_unit",
+      "model": "apoteket:block/ventilation_unit_on",
       "y": 270
     }
   }

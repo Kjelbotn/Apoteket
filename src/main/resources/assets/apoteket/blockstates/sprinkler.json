@@ -1,7 +1,45 @@
 {
-  "variants": {
-    "": {
-      "model": "apoteket:block/sprinkler"
+  "multipart": [
+    {
+      "apply": {
+        "model": "apoteket:block/sprinkler_base"
+      }
+    },
+    {
+      "when": {
+        "rotation": "0"
+      },
+      "apply": {
+        "model": "apoteket:block/sprinkler_rotor",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "rotation": "1"
+      },
+      "apply": {
+        "model": "apoteket:block/sprinkler_rotor",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "rotation": "2"
+      },
+      "apply": {
+        "model": "apoteket:block/sprinkler_rotor",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "rotation": "3"
+      },
+      "apply": {
+        "model": "apoteket:block/sprinkler_rotor",
+        "y": 270
+      }
     }
-  }
+  ]
 }

@@ -22,11 +22,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** A shallow grow tray with a simple moisture reserve. */
 public final class LabPlanterBlock extends Block {
     public static final MapCodec<LabPlanterBlock> CODEC = simpleCodec(LabPlanterBlock::new);
     public static final IntegerProperty MOISTURE = IntegerProperty.create("moisture", 0, 7);
-    // Match the 15-pixel farmland surface so standard CropBlock models start at soil level.
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 15, 16);
 
     public LabPlanterBlock(Properties properties) {
@@ -61,6 +59,16 @@ public final class LabPlanterBlock extends Block {
             level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.9F, 1.0F);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    /** Adds a measured irrigation pulse without instantly saturating a large farm. */
+    public static void addMoisture(Level level, BlockPos pos, int amount) {
+        BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof LabPlanterBlock) {
+            int current = state.getValue(MOISTURE);
+            int next = Math.min(7, current + Math.max(0, amount));
+            if (next != current) level.setBlock(pos, state.setValue(MOISTURE, next), 3);
+        }
     }
 
     public static void water(Level level, BlockPos pos) {

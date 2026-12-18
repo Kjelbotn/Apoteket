@@ -4,6 +4,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -13,31 +16,97 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 public final class SprinklerBlockEntity extends BlockEntity {
-    private final FluidTank tank = new FluidTank(2000, stack -> stack.is(Fluids.WATER)) {
-        @Override protected void onContentsChanged() { setChanged(); }
+    public static final int CAPACITY = 2_000;
+    private static final int WATER_PER_CYCLE = 50;
+    private static final int CYCLE_TICKS = 80;
+
+    private final FluidTank tank = new FluidTank(CAPACITY, stack -> stack.is(Fluids.WATER)) {
+        @Override protected void onContentsChanged() {
+            setChanged();
+            sync();
+        }
     };
 
-    public SprinklerBlockEntity(BlockPos pos, BlockState state) { super(com.kjelbotn.apoteket.registry.ModBlockEntities.SPRINKLER.get(), pos, state); }
+    public SprinklerBlockEntity(BlockPos pos, BlockState state) {
+        super(com.kjelbotn.apoteket.registry.ModBlockEntities.SPRINKLER.get(), pos, state);
+    }
+
     public IFluidHandler getFluidHandler() { return tank; }
     public int getAmount() { return tank.getFluidAmount(); }
     public int getCapacity() { return tank.getCapacity(); }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, SprinklerBlockEntity sprinkler) {
-        if (!(level instanceof ServerLevel serverLevel) || level.getGameTime() % 80 != 0 || sprinkler.tank.getFluidAmount() < 50) return;
-        sprinkler.tank.drain(50, IFluidHandler.FluidAction.EXECUTE);
-        for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
-            if (dx * dx + dz * dz > 12) continue;
-            BlockPos planterPos = pos.offset(dx, -1, dz);
-            if (level.getBlockState(planterPos).getBlock() instanceof LabPlanterBlock) {
-                LabPlanterBlock.water(level, planterPos);
-            }
-            double x = pos.getX() + 0.5 + dx * 0.28;
-            double z = pos.getZ() + 0.5 + dz * 0.28;
-            serverLevel.sendParticles(ParticleTypes.SPLASH, x, pos.getY() + 1.05, z, 2, 0.08, 0.06, 0.08, 0.02);
+        if (!(level instanceof ServerLevel serverLevel) || sprinkler.tank.getFluidAmount() < WATER_PER_CYCLE) return;
+
+        long time = level.getGameTime();
+
+        // The two-nozzle rotor advances in quarter turns while the head is pressurised.
+        if (time % 3 == 0) {
+            int nextRotation = (state.getValue(SprinklerBlock.ROTATION) + 1) & 3;
+            level.setBlock(pos, state.setValue(SprinklerBlock.ROTATION, nextRotation), 3);
+            state = level.getBlockState(pos);
         }
-        sprinkler.setChanged();
+
+        // Fine droplets leave the rotating nozzles on a small upward arc, then fall.
+        if (time % 4 == 0) {
+            double baseAngle = state.getValue(SprinklerBlock.ROTATION) * (Math.PI / 2.0);
+            for (int nozzle = 0; nozzle < 2; nozzle++) {
+                double angle = baseAngle + nozzle * Math.PI;
+                double nx = Math.cos(angle);
+                double nz = Math.sin(angle);
+                double x = pos.getX() + 0.5 + nx * 0.38;
+                double y = pos.getY() + 0.82;
+                double z = pos.getZ() + 0.5 + nz * 0.38;
+                serverLevel.sendParticles(ParticleTypes.SPLASH, x, y, z, 0, nx * 0.11, 0.075, nz * 0.11, 1.0);
+                serverLevel.sendParticles(ParticleTypes.FALLING_WATER, x, y, z, 1, 0.015, 0.015, 0.015, 0.015);
+            }
+        }
+
+        // 50 mB per four seconds; the tank stores exactly two buckets.
+        if (time % CYCLE_TICKS == 0) {
+            sprinkler.tank.drain(WATER_PER_CYCLE, IFluidHandler.FluidAction.EXECUTE);
+            waterNearbyPlanters(level, pos);
+            sprinkler.setChanged();
+        }
     }
 
-    @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) { super.saveAdditional(tag, registries); tag.put("Water", tank.writeToNBT(registries, new CompoundTag())); }
-    @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) { super.loadAdditional(tag, registries); if (tag.contains("Water")) tank.readFromNBT(registries, tag.getCompound("Water")); }
+    private static void waterNearbyPlanters(Level level, BlockPos sprinklerPos) {
+        // A ceiling-mounted sprinkler waters planters up to four blocks below it.
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                if (dx * dx + dz * dz > 13) continue;
+                for (int dy = 1; dy <= 4; dy++) {
+                    BlockPos target = sprinklerPos.offset(dx, -dy, dz);
+                    if (!level.hasChunkAt(target)) continue;
+                    if (level.getBlockState(target).getBlock() instanceof LabPlanterBlock) {
+                        LabPlanterBlock.addMoisture(level, target, 2);
+                    }
+                }
+            }
+        }
+    }
+
+    private void sync() {
+        if (level != null && !level.isClientSide) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
+    }
+
+    @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("Water", tank.writeToNBT(registries, new CompoundTag()));
+    }
+
+    @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        if (tag.contains("Water")) tank.readFromNBT(registries, tag.getCompound("Water"));
+    }
+
+    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+
+    @Override public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
 }

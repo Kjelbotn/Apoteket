@@ -72,8 +72,11 @@
   "message.apoteket.ventilation_off": "Ventilation disabled",
   "message.apoteket.pump_on": "Water pump enabled",
   "message.apoteket.pump_off": "Water pump disabled",
-  "message.apoteket.tank_level": "Water tank: %s / %s mB",
+  "message.apoteket.tank_level": "Water tank: %s / %s mB (%s%%)",
   "message.apoteket.sprinkler_level": "Sprinkler: %s / %s mB",
-  "message.apoteket.environment_report": "Environment — light %s/15 · grow lights %s · vents %s · sprinklers %s · tanks %s · planters %s",
-  "message.apoteket.rack_status": "Drying rack: %s/%s slots occupied · %s finished"
+  "message.apoteket.environment_report": "Environment — light %s/15 · grow lights %s · active fans %s/%s · planters %s (%s moist) · sprinklers %s · tanks %s · stored water %s mB · drying racks %s",
+  "message.apoteket.rack_status": "Drying rack: %s/%s slots occupied · %s finished · %s",
+  "message.apoteket.pump_level": "Pump buffer: %s / %s mB (%s%%)",
+  "message.apoteket.rack_ventilated": "Ventilation boost: on",
+  "message.apoteket.rack_normal": "Ventilation boost: off"
 }

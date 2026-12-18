@@ -26,12 +26,12 @@ They use normal farmland placement, vanilla random-tick growth, vanilla light ch
 
 Laboratory systems:
 - Laboratory Planter: a farmland-height metal grow tray with a framed soil bed, a 0–7 moisture reserve, and distinct dry/wet soil textures. Its top collision surface is 15/16 of a block high, matching vanilla farmland so crops do not float. RockThatDrugs crops can be planted directly on it; moisture slowly drains, and crops pause when a tray reaches zero. A water bucket or sprinkler spray restores moisture.
-- Ventilation Unit: toggleable fan that emits visible cloud and smoke airflow particles in its facing direction.
-- Environmental Controller: scans a 9×5×9 room envelope and reports local block light, grow lights, ventilation units, sprinklers, water tanks, and planters.
-- Water Tank: 16,000 mB water storage exposed through NeoForge's standard block fluid capability. Its standard baked model is explicitly rendered.
-- Water Pump: 4,000 mB buffer, pulls from the block behind it and pushes toward the block in front. It also exposes a standard fluid handler and explicitly renders its directional block model.
-- Sprinkler: 2,000 mB water buffer; every four seconds it consumes 50 mB, emits visible splash particles, and restores nearby planter moisture. Its stand and radial sprinkler head render through the block model.
-- Drying Rack: four hanging slots for fresh harvest items. Items dry over 1,200 ticks (60 seconds) and can be collected as the matching dried ingredient. The Furnace recipes remain available as a faster alternative.
+- Ventilation Unit: toggleable fan with directional three-lane airflow streams, a subtle dust trail, and a distinct active/inactive indicator. An active unit within four blocks of a Drying Rack doubles its drying rate.
+- Environmental Controller: scans a 9×5×9 room envelope and reports local block light, grow lights, active/total ventilation units, total/moist planters, sprinklers, tanks, stored water across tanks/pumps/sprinklers, and drying racks.
+- Water Tank: exactly 16,000 mB water storage exposed through NeoForge's standard block fluid capability. Eight baked panel variants display the actual fill band in 2,000 mB steps; right-click reports exact mB and percentage. Fluid contents are saved to block-entity NBT.
+- Water Pump: 4,000 mB water buffer, pulls 250 mB per 10 ticks from the block behind it and pushes toward the block in front. It exposes a standard fluid handler; shift-right-click reports its actual buffer. Active/inactive states have different status LEDs.
+- Sprinkler: 2,000 mB water buffer; every four seconds it consumes 50 mB, rotates a two-nozzle head through four blockstate orientations, and emits outward/upward water droplets that arc and fall. It gradually adds moisture to planters below and around its coverage area rather than saturating every tray instantly.
+- Drying Rack: four hanging slots for fresh harvest items. Wet items show droplets, the mid-cycle emits light moisture vapour, and the displayed item changes to its dried counterpart as it approaches completion. Base time is 2,400 ticks (2 minutes); active ventilation within the service radius doubles the rate. The Furnace recipes remain available as an alternative.
 
 Water tanks, pumps, and sprinklers expose NeoForge `Capabilities.FluidHandler.BLOCK`. Mekanism Mechanical Pipes can connect to these standard handlers; Mekanism remains optional. No Mekanism API or dependency is bundled.
 
@@ -98,7 +98,7 @@ Durations can be balanced after in-game testing.
 - Mekanism is optional. Standard furnace recipes are usable by the Energized Smelter.
 - Crusher and Enrichment Chamber recipes are deferred until a dedicated optional integration can be validated against a specific Mekanism build.
 
-## Implemented in 1.1.2
+## Implemented in 1.2.0
 
 - NeoForge workspace and mod metadata.
 - Six crop blocks and six plantable seed items with six starter-seed crafting recipes.
@@ -126,3 +126,18 @@ Durations can be balanced after in-game testing.
 3. Confirm recipes in JEI and EMI.
 4. Confirm Energized Smelter behavior in Mekanism.
 5. Review texture readability in-game and tune the sprites where needed.
+
+
+## Implemented in 1.2.0
+
+- Water Tank now renders nine states (empty plus eight fill bands) based on the actual 16,000 mB FluidTank amount.
+- Water Tank interaction reports exact stored mB and fill percentage; NBT remains the source of truth.
+- Water Pump shift-right-click reports the real 4,000 mB internal buffer.
+- Water Pump has distinct active/inactive indicator textures.
+- Sprinkler uses a multipart block model with a rotating twin-nozzle rotor, updated through four synchronized blockstate orientations.
+- Sprinkler emits directed water droplets from the rotating nozzles, consumes a fixed water amount per cycle, and adds moisture gradually to nearby planters.
+- Ventilation has distinct running/stopped fan textures and emits three lanes of directional airflow plus a subtle dust trail.
+- Ventilation within four blocks doubles drying progress on a Drying Rack.
+- Drying Rack synchronizes slot contents and per-slot drying progress to clients, shows water droplets early in the cycle, vapour mid-cycle, and switches the displayed harvest to its dried counterpart near completion.
+- Environmental Controller reports live wet/dry planter counts and total stored water across the water network.
+- Updated 32×32 industrial pixel textures for tank sight windows, pump housing, sprinkler rotor/nozzles, ventilation fan, drying rack frame, and planter tray.

@@ -1,19 +1,31 @@
 {
   "variants": {
     "fill_level=0": {
-      "model": "apoteket:block/water_tank"
+      "model": "apoteket:block/water_tank_level_0"
     },
     "fill_level=1": {
-      "model": "apoteket:block/water_tank"
+      "model": "apoteket:block/water_tank_level_1"
     },
     "fill_level=2": {
-      "model": "apoteket:block/water_tank"
+      "model": "apoteket:block/water_tank_level_2"
     },
     "fill_level=3": {
-      "model": "apoteket:block/water_tank"
+      "model": "apoteket:block/water_tank_level_3"
     },
     "fill_level=4": {
-      "model": "apoteket:block/water_tank"
+      "model": "apoteket:block/water_tank_level_4"
+    },
+    "fill_level=5": {
+      "model": "apoteket:block/water_tank_level_5"
+    },
+    "fill_level=6": {
+      "model": "apoteket:block/water_tank_level_6"
+    },
+    "fill_level=7": {
+      "model": "apoteket:block/water_tank_level_7"
+    },
+    "fill_level=8": {
+      "model": "apoteket:block/water_tank_level_8"
     }
   }
 }
