@@ -5,7 +5,8 @@
     "metal": "apoteket:block/lab_planter_side",
     "rim": "minecraft:block/iron_block",
     "soil": "apoteket:block/lab_planter_top",
-    "soil_side": "minecraft:block/dirt"
+    "soil_side": "minecraft:block/dirt",
+    "dark": "minecraft:block/polished_blackstone"
   },
   "elements": [
     {
