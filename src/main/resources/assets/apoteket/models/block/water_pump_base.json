@@ -5,6 +5,7 @@
     "side": "apoteket:block/water_pump_side",
     "front": "apoteket:block/water_pump_front",
     "indicator": "minecraft:block/redstone_lamp",
+    "metal": "minecraft:block/iron_block",
     "brass": "minecraft:block/cut_copper"
   },
   "elements": [
