@@ -70,11 +70,14 @@ class LaboratoryMathTest {
     }
 
     @Test
-    void ventilationRotorTurnsSmoothlyAtTwelveRpm() {
+    void ventilationRotorTurnsAtFourAndAHalfRevolutionsPerSecond() {
         assertEquals(0.0F, LaboratoryMath.ventilationRotationDegrees(0, 0.0F), 1.0E-5F);
-        assertEquals(180.0F, LaboratoryMath.ventilationRotationDegrees(50, 0.0F), 1.0E-5F);
-        assertEquals(0.0F, LaboratoryMath.ventilationRotationDegrees(100, 0.0F), 1.0E-5F);
-        assertEquals(1.8F, LaboratoryMath.ventilationRotationDegrees(0, 0.5F), 1.0E-5F);
+        // At 20 ticks per second, 4.5 rotations per second is 81 degrees per tick.
+        assertEquals(90.0F, LaboratoryMath.ventilationRotationDegrees(10, 0.0F), 1.0E-5F);
+        assertEquals(180.0F, LaboratoryMath.ventilationRotationDegrees(20, 0.0F), 1.0E-5F);
+        assertEquals(40.5F, LaboratoryMath.ventilationRotationDegrees(0, 0.5F), 1.0E-5F);
+        assertEquals(0.0F, LaboratoryMath.ventilationRotationDegrees(800, 0.0F), 1.0E-5F);
+        assertEquals(81.0D, LaboratoryMath.VENTILATION_ROTATION_DEGREES_PER_TICK, 1.0E-9D);
     }
 
     @Test
