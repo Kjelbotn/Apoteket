@@ -73,7 +73,8 @@ public final class SprinklerBlockEntity extends BlockEntity {
         }
 
         if (gameTime % CYCLE_TICKS == 0L) {
-            sprinkler.lastWateredBlocks = waterNearbySoil(level, pos, angle);
+            double irrigationAngle = LaboratoryMath.sprinklerIrrigationAngleRadians(gameTime, CYCLE_TICKS);
+            sprinkler.lastWateredBlocks = waterNearbySoil(level, pos, irrigationAngle);
             int consumed = Math.min(WATER_PER_CYCLE, sprinkler.tank.getFluidAmount());
             // FluidTank.onContentsChanged also syncs lastWateredBlocks, assigned above.
             sprinkler.tank.drain(consumed, IFluidHandler.FluidAction.EXECUTE);
