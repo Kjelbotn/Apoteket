@@ -66,7 +66,14 @@ jobs:
               with open(path, encoding="utf-8") as handle:
                   model = json.load(handle)
               textures = model.get("textures", {})
+              uses_glass = "glass" in textures
+              if uses_glass and model.get("render_type") != "minecraft:translucent":
+                  raise SystemExit(f"Glass model is not translucent: {path}")
               for element in model.get("elements", []):
+                  for axis, bounds in (("from", element.get("from", [])),
+                                       ("to", element.get("to", []))):
+                      if len(bounds) != 3 or any(value < 0 or value > 16 for value in bounds):
+                          raise SystemExit(f"Invalid {axis} bounds in {path}: {bounds}")
                   for face in element.get("faces", {}).values():
                       texture = face.get("texture", "")
                       if texture.startswith("#") and texture[1:] not in textures:
