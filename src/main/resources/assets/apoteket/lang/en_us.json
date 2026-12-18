@@ -39,6 +39,7 @@
   "item.apoteket.ecstasy": "Ecstasy",
   "item.apoteket.lsd": "LSD",
   "item.apoteket.sprinkler_rotor": "Sprinkler Rotor (internal component)",
+  "item.apoteket.ventilation_rotor": "Ventilation Rotor (internal component)",
   "effect.apoteket.mellow_drift": "Mellow Drift",
   "effect.apoteket.mellow_drift.description": "Reduces movement and attack speed.",
   "effect.apoteket.verdant_ward": "Verdant Ward",
