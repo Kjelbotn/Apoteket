@@ -6,6 +6,7 @@ import com.kjelbotn.apoteket.registry.ModItems;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.core.Direction;
+import com.kjelbotn.apoteket.util.LaboratoryMath;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -20,7 +21,6 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class VentilationRenderer implements BlockEntityRenderer<VentilationBlockEntity> {
     private static final ItemStack ROTOR_MODEL = new ItemStack(ModItems.VENTILATION_ROTOR.get());
-    private static final int ROTATION_PERIOD_TICKS = 100;
 
     public VentilationRenderer(BlockEntityRendererProvider.Context context) {}
 
@@ -30,9 +30,7 @@ public final class VentilationRenderer implements BlockEntityRenderer<Ventilatio
         if (fan.getLevel() == null || !fan.getBlockState().getValue(VentilationBlock.ACTIVE)) return;
 
         long gameTime = fan.getLevel().getGameTime();
-        float phase = (float) (Math.floorMod(gameTime, ROTATION_PERIOD_TICKS) + partialTick)
-                / ROTATION_PERIOD_TICKS;
-        float angle = phase * 360.0F;
+        float angle = LaboratoryMath.ventilationRotationDegrees(gameTime, partialTick);
 
         poseStack.pushPose();
         // The fan rotor sits on the north-facing front panel of the casing.

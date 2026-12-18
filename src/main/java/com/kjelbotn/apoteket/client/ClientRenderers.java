@@ -2,7 +2,6 @@ package com.kjelbotn.apoteket.client;
 
 import com.kjelbotn.apoteket.Apoteket;
 import com.kjelbotn.apoteket.registry.ModBlockEntities;
-import com.kjelbotn.apoteket.registry.ModBlocks;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.bus.api.SubscribeEvent;

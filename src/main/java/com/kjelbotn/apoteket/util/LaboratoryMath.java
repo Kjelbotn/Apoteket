@@ -8,6 +8,7 @@ public final class LaboratoryMath {
     public static final int TANK_VISUAL_LEVELS = 8;
     public static final int SPRINKLER_ROTATION_PERIOD_TICKS = 400;
     public static final double SPRINKLER_ROTATION_DEGREES_PER_TICK = 0.9D;
+    public static final int VENTILATION_ROTATION_PERIOD_TICKS = 100;
 
     private LaboratoryMath() {}
 
@@ -51,6 +52,12 @@ public final class LaboratoryMath {
     public static double sprinklerRotationRadians(long gameTime, float partialTick) {
         double ticks = Math.floorMod(gameTime, SPRINKLER_ROTATION_PERIOD_TICKS) + partialTick;
         return Math.toRadians(ticks * SPRINKLER_ROTATION_DEGREES_PER_TICK);
+    }
+
+    /** The ventilation fan turns at 12 RPM, with partial-tick interpolation. */
+    public static float ventilationRotationDegrees(long gameTime, float partialTick) {
+        double ticks = Math.floorMod(gameTime, VENTILATION_ROTATION_PERIOD_TICKS) + partialTick;
+        return (float) (ticks * 360.0D / VENTILATION_ROTATION_PERIOD_TICKS);
     }
 
     public static boolean isWithinSprinklerRadius(int dx, int dz, int radius) {

@@ -70,6 +70,14 @@ class LaboratoryMathTest {
     }
 
     @Test
+    void ventilationRotorTurnsSmoothlyAtTwelveRpm() {
+        assertEquals(0.0F, LaboratoryMath.ventilationRotationDegrees(0, 0.0F), 1.0E-5F);
+        assertEquals(180.0F, LaboratoryMath.ventilationRotationDegrees(50, 0.0F), 1.0E-5F);
+        assertEquals(0.0F, LaboratoryMath.ventilationRotationDegrees(100, 0.0F), 1.0E-5F);
+        assertEquals(1.8F, LaboratoryMath.ventilationRotationDegrees(0, 0.5F), 1.0E-5F);
+    }
+
+    @Test
     void sprinklerWateringRadiusIsCircularAndBounded() {
         assertTrue(LaboratoryMath.isWithinSprinklerRadius(0, 0, 4));
         assertTrue(LaboratoryMath.isWithinSprinklerRadius(4, 0, 4));
