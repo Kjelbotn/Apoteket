@@ -52,7 +52,7 @@ public final class VentilationRenderer implements BlockEntityRenderer<Ventilatio
         poseStack.translate(-0.5D, -0.5D, -0.5D);
 
         Minecraft.getInstance().getItemRenderer().renderStatic(
-                ROTOR_MODEL, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY,
+                ROTOR_MODEL, ItemDisplayContext.NONE, packedLight, OverlayTexture.NO_OVERLAY,
                 poseStack, buffers, fan.getLevel(), 0
         );
         poseStack.popPose();
