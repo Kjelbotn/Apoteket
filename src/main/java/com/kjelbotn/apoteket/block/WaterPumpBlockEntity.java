@@ -26,18 +26,11 @@ public final class WaterPumpBlockEntity extends BlockEntity {
     public static final int SOURCE_EXTRACTION_TICKS = 40;
     public static final int SOURCE_BLOCK_VOLUME = 1_000;
 
-    private boolean batchingFluidChanges;
-    private boolean fluidSyncPending;
-
     private final FluidTank tank = new FluidTank(CAPACITY, stack -> stack.is(Fluids.WATER)) {
         @Override
         protected void onContentsChanged() {
-            if (batchingFluidChanges) {
-                fluidSyncPending = true;
-                setChanged();
-            } else {
-                sync();
-            }
+            // Fluid amount is server-authoritative and the pump has no client renderer.
+            setChanged();
         }
     };
 
@@ -97,27 +90,18 @@ public final class WaterPumpBlockEntity extends BlockEntity {
         IFluidHandler output = level.getCapability(
                 Capabilities.FluidHandler.BLOCK, outputPos, facing.getOpposite());
 
-        // Pull and push are one logical pump cycle. Batch tank callbacks so a
-        // pass-through transfer produces one client update instead of two.
-        pump.batchingFluidChanges = true;
-        try {
-            if (input != null && pump.tank.getFluidAmount() < CAPACITY) {
-                FluidUtil.tryFluidTransfer(pump.tank, input, TRANSFER_PER_CYCLE, true);
-            } else if (input == null
-                    && level.getGameTime() % SOURCE_EXTRACTION_TICKS == 0
-                    && pump.tank.getFluidAmount() <= CAPACITY - SOURCE_BLOCK_VOLUME) {
-                pump.pullWorldWaterSource(level, inputPos);
-            }
+        // Fluid storage is server-authoritative; there is no client-side pump
+        // renderer, so transfers only mark the block entity dirty for saving.
+        if (input != null && pump.tank.getFluidAmount() < CAPACITY) {
+            FluidUtil.tryFluidTransfer(pump.tank, input, TRANSFER_PER_CYCLE, true);
+        } else if (input == null
+                && level.getGameTime() % SOURCE_EXTRACTION_TICKS == 0
+                && pump.tank.getFluidAmount() <= CAPACITY - SOURCE_BLOCK_VOLUME) {
+            pump.pullWorldWaterSource(level, inputPos);
+        }
 
-            if (output != null && pump.tank.getFluidAmount() > 0) {
-                FluidUtil.tryFluidTransfer(output, pump.tank, TRANSFER_PER_CYCLE, true);
-            }
-        } finally {
-            pump.batchingFluidChanges = false;
-            if (pump.fluidSyncPending) {
-                pump.fluidSyncPending = false;
-                pump.sync();
-            }
+        if (output != null && pump.tank.getFluidAmount() > 0) {
+            FluidUtil.tryFluidTransfer(output, pump.tank, TRANSFER_PER_CYCLE, true);
         }
     }
 
@@ -139,13 +123,6 @@ public final class WaterPumpBlockEntity extends BlockEntity {
 
         level.setBlock(inputPos, Blocks.AIR.defaultBlockState(), 3);
         tank.fill(sourceWater, IFluidHandler.FluidAction.EXECUTE);
-    }
-
-    private void sync() {
-        setChanged();
-        if (level != null && !level.isClientSide && !isRemoved()) {
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
-        }
     }
 
     @Override
