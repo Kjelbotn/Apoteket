@@ -43,6 +43,10 @@ runs {
     }
 }
 
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+
 dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
