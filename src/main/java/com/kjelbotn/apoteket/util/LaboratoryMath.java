@@ -8,7 +8,10 @@ public final class LaboratoryMath {
     public static final int TANK_VISUAL_LEVELS = 8;
     public static final int SPRINKLER_ROTATION_PERIOD_TICKS = 400;
     public static final double SPRINKLER_ROTATION_DEGREES_PER_TICK = 0.9D;
-    public static final int VENTILATION_ROTATION_PERIOD_TICKS = 100;
+    /** 4.5 revolutions per second at Minecraft's 20 ticks per second. */
+    public static final double VENTILATION_ROTATION_DEGREES_PER_TICK = 81.0D;
+    /** 800 ticks is 40 seconds, or exactly 180 full revolutions at 4.5 rps. */
+    public static final int VENTILATION_ROTATION_PERIOD_TICKS = 800;
 
     private LaboratoryMath() {}
 
@@ -54,10 +57,11 @@ public final class LaboratoryMath {
         return Math.toRadians(ticks * SPRINKLER_ROTATION_DEGREES_PER_TICK);
     }
 
-    /** The ventilation fan turns at 12 RPM, with partial-tick interpolation. */
+    /** The ventilation fan turns at 4.5 revolutions per second, smoothly interpolated. */
     public static float ventilationRotationDegrees(long gameTime, float partialTick) {
         double ticks = Math.floorMod(gameTime, VENTILATION_ROTATION_PERIOD_TICKS) + partialTick;
-        return (float) (ticks * 360.0D / VENTILATION_ROTATION_PERIOD_TICKS);
+        double degrees = ticks * VENTILATION_ROTATION_DEGREES_PER_TICK;
+        return (float) (degrees % 360.0D);
     }
 
     public static boolean isWithinSprinklerRadius(int dx, int dz, int radius) {
