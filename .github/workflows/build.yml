@@ -25,8 +25,177 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
       - name: Build
         run: ./gradlew build --no-daemon
+      - name: Verify unit-test results
+        run: |
+          python3 - <<'PY'
+          import glob
+          import xml.etree.ElementTree as ET
+
+          reports = glob.glob("build/test-results/test/TEST-*.xml")
+          if not reports:
+              raise SystemExit("No JUnit test reports were produced.")
+
+          totals = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0}
+          for report in reports:
+              root = ET.parse(report).getroot()
+              for key in totals:
+                  totals[key] += int(root.attrib.get(key, "0"))
+
+          print(
+              "JUnit: {tests} tests, {failures} failures, "
+              "{errors} errors, {skipped} skipped".format(**totals)
+          )
+          if totals["tests"] < 1 or totals["failures"] or totals["errors"]:
+              raise SystemExit("JUnit verification failed.")
+          PY
+      - name: Validate JSON resources and machine loot tables
+        run: |
+          python3 - <<'PY'
+          import glob
+          import json
+          import os
+
+          json_files = glob.glob("src/main/resources/**/*.json", recursive=True)
+          for path in json_files:
+              with open(path, encoding="utf-8") as handle:
+                  json.load(handle)
+
+          # Geometry files must resolve their own face texture aliases.
+          model_files = glob.glob("src/main/resources/assets/apoteket/models/block/*.json")
+          for path in model_files:
+              with open(path, encoding="utf-8") as handle:
+                  model = json.load(handle)
+              textures = model.get("textures", {})
+              uses_glass = "glass" in textures
+              if uses_glass and model.get("render_type") != "minecraft:translucent":
+                  raise SystemExit(f"Glass model is not translucent: {path}")
+              for element in model.get("elements", []):
+                  for axis, bounds in (("from", element.get("from", [])),
+                                       ("to", element.get("to", []))):
+                      if len(bounds) != 3 or any(value < 0 or value > 16 for value in bounds):
+                          raise SystemExit(f"Invalid {axis} bounds in {path}: {bounds}")
+                  for face in element.get("faces", {}).values():
+                      texture = face.get("texture", "")
+                      if texture.startswith("#") and texture[1:] not in textures:
+                          raise SystemExit(
+                              f"Unresolved texture alias {texture} in {path}"
+                          )
+
+          # Model inheritance, blockstate targets and texture files must resolve.
+          all_models = glob.glob("src/main/resources/assets/apoteket/models/**/*.json", recursive=True)
+          def resolve_apoteket_reference(reference, folder, extension, source):
+              if not isinstance(reference, str) or reference.startswith("#"):
+                  return
+              namespace, separator, location = reference.partition(":")
+              if not separator:
+                  namespace, location = "minecraft", reference
+              if namespace != "apoteket":
+                  return
+              target = os.path.join("src/main/resources/assets", namespace, folder,
+                                    location + extension)
+              if not os.path.isfile(target):
+                  raise SystemExit(f"Missing {folder[:-1]} reference {reference} in {source}: {target}")
+
+          for path in all_models:
+              with open(path, encoding="utf-8") as handle:
+                  model = json.load(handle)
+              if model.get("parent"):
+                  resolve_apoteket_reference(model["parent"], "models", ".json", path)
+              for texture in model.get("textures", {}).values():
+                  resolve_apoteket_reference(texture, "textures", ".png", path)
+              for element in model.get("elements", []):
+                  for face in element.get("faces", {}).values():
+                      resolve_apoteket_reference(face.get("texture", ""), "textures", ".png", path)
+
+          blockstate_files = glob.glob("src/main/resources/assets/apoteket/blockstates/*.json")
+          def validate_blockstate_models(value, source):
+              if isinstance(value, dict):
+                  for key, child in value.items():
+                      if key == "model":
+                          resolve_apoteket_reference(child, "models", ".json", source)
+                      else:
+                          validate_blockstate_models(child, source)
+              elif isinstance(value, list):
+                  for child in value:
+                      validate_blockstate_models(child, source)
+
+          for path in blockstate_files:
+              with open(path, encoding="utf-8") as handle:
+                  validate_blockstate_models(json.load(handle), path)
+
+          # Key laboratory blocks must retain a genuinely multi-part 3D assembly.
+          required_3d_elements = {
+              "lab_grow_light.json": 16,
+              "environmental_controller.json": 18,
+              "lab_planter.json": 20,
+              "lab_bench.json": 18,
+              "sprinkler_base.json": 20,
+              "drying_rack.json": 30,
+              "water_pump_base.json": 32,
+              "water_tank_base.json": 32,
+              "ventilation_unit_on.json": 30,
+              "sprinkler_rotor.json": 18,
+              "ventilation_rotor.json": 10,
+          }
+          for model_name, minimum_elements in required_3d_elements.items():
+              path = f"src/main/resources/assets/apoteket/models/block/{model_name}"
+              with open(path, encoding="utf-8") as handle:
+                  model = json.load(handle)
+              actual = len(model.get("elements", []))
+              if actual < minimum_elements:
+                  raise SystemExit(
+                      f"3D geometry regression in {model_name}: "
+                      f"expected at least {minimum_elements} cuboids, found {actual}"
+                  )
+
+          # Fluid inventories must follow the tank/machine when mined.
+          for block in ("water_tank", "water_pump", "sprinkler"):
+              path = f"src/main/resources/data/apoteket/loot_table/blocks/{block}.json"
+              with open(path, encoding="utf-8") as handle:
+                  loot = json.load(handle)
+              entries = [
+                  entry
+                  for pool in loot.get("pools", [])
+                  for entry in pool.get("entries", [])
+              ]
+              preserves_data = any(
+                  function.get("function") == "minecraft:copy_components"
+                  and function.get("source") == "block_entity"
+                  and "minecraft:block_entity_data" in function.get("include", [])
+                  for entry in entries
+                  for function in entry.get("functions", [])
+              )
+              if not preserves_data:
+                  raise SystemExit(f"{block} loot table does not preserve block-entity data.")
+
+          languages = {}
+          for language in ("nb_no", "en_us"):
+              path = f"src/main/resources/assets/apoteket/lang/{language}.json"
+              with open(path, encoding="utf-8") as handle:
+                  languages[language] = json.load(handle)
+          missing_nb = sorted(set(languages["en_us"]) - set(languages["nb_no"]))
+          missing_en = sorted(set(languages["nb_no"]) - set(languages["en_us"]))
+          if missing_nb or missing_en:
+              raise SystemExit(
+                  f"Translation key mismatch: nb_no missing {missing_nb}; "
+                  f"en_us missing {missing_en}"
+              )
+
+          print(
+              f"Validated {len(json_files)} JSON resources, "
+              f"{len(model_files)} block models, three fluid-preserving loot tables "
+              "and matching nb_no/en_us translations."
+          )
+          PY
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: rockthatdrugs-build
           path: build/libs/*.jar
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rockthatdrugs-test-reports
+          path: build/test-results/test/*.xml
+          if-no-files-found: warn

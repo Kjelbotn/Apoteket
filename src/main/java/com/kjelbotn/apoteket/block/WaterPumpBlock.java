@@ -1,6 +1,7 @@
 package com.kjelbotn.apoteket.block;
 
 import com.kjelbotn.apoteket.registry.ModBlockEntities;
+import com.kjelbotn.apoteket.util.LaboratoryMath;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -61,7 +62,10 @@ public final class WaterPumpBlock extends BaseEntityBlock {
         if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection())) {
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        // A failed bucket interaction on a closed face must not fall through
+        // to useWithoutItem(), which toggles the pump. Empty-hand clicks still
+        // toggle it; only the real intake/output faces accept fluid containers.
+        return ItemInteractionResult.FAIL;
     }
 
     @Override
@@ -74,7 +78,7 @@ public final class WaterPumpBlock extends BaseEntityBlock {
                     "message.apoteket.pump_level",
                     pump.getAmount(),
                     pump.getCapacity(),
-                    Math.round(pump.getAmount() * 100.0F / pump.getCapacity())
+                    LaboratoryMath.percent(pump.getAmount(), pump.getCapacity())
             ), true);
             return InteractionResult.CONSUME;
         }

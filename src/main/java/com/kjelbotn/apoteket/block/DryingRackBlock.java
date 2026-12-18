@@ -36,6 +36,15 @@ public final class DryingRackBlock extends BaseEntityBlock {
         return ItemInteractionResult.FAIL;
     }
 
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
+        if (!state.is(newState.getBlock()) && !level.isClientSide
+                && level.getBlockEntity(pos) instanceof DryingRackBlockEntity rack) {
+            rack.dropContents();
+        }
+        super.onRemove(state, level, pos, newState, isMoving);
+    }
+
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         BlockEntity blockEntity = level.getBlockEntity(pos);

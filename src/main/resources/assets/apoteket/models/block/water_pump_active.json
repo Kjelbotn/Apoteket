@@ -1,6 +1,7 @@
 {
   "parent": "apoteket:block/water_pump_base",
   "textures": {
-    "front": "apoteket:block/water_pump_front_active"
+    "front": "apoteket:block/water_pump_front_active",
+    "indicator": "minecraft:block/sea_lantern"
   }
 }

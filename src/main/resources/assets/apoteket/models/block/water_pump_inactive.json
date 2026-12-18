@@ -1,6 +1,7 @@
 {
   "parent": "apoteket:block/water_pump_base",
   "textures": {
-    "front": "apoteket:block/water_pump_front_inactive"
+    "front": "apoteket:block/water_pump_front_inactive",
+    "indicator": "minecraft:block/redstone_lamp"
   }
 }

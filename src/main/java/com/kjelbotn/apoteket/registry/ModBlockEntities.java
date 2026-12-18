@@ -28,7 +28,7 @@ public final class ModBlockEntities {
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, WATER_TANK.get(), (be, side) -> be.getFluidHandler());
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, WATER_PUMP.get(), (be, side) -> be.getFluidHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, WATER_PUMP.get(), (be, side) -> be.getFluidHandler(side));
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SPRINKLER.get(), (be, side) -> be.getFluidHandler());
     }
 }

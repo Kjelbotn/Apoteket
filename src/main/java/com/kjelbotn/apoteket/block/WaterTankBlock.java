@@ -1,6 +1,7 @@
 package com.kjelbotn.apoteket.block;
 
 import com.kjelbotn.apoteket.registry.ModBlockEntities;
+import com.kjelbotn.apoteket.util.LaboratoryMath;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -60,7 +61,7 @@ public final class WaterTankBlock extends BaseEntityBlock {
                     "message.apoteket.tank_level",
                     tank.getAmount(),
                     tank.getCapacity(),
-                    Math.round(tank.getAmount() * 100.0F / tank.getCapacity())
+                    LaboratoryMath.percent(tank.getAmount(), tank.getCapacity())
             ), true);
         }
         return InteractionResult.CONSUME;

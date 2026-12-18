@@ -16,7 +16,7 @@ public final class VentilationBlockEntity extends BlockEntity {
     public static void serverTick(Level level, BlockPos pos, BlockState state, VentilationBlockEntity blockEntity) {
         if (!(level instanceof ServerLevel serverLevel)
                 || !state.getValue(VentilationBlock.ACTIVE)
-                || level.getGameTime() % 3 != 0) {
+                || level.getGameTime() % 5 != 0) {
             return;
         }
 
@@ -37,7 +37,7 @@ public final class VentilationBlockEntity extends BlockEntity {
         }
 
         // A very light dust trail appears farther out, not as a constant smoke plume.
-        if (level.getGameTime() % 9 == 0) {
+        if (level.getGameTime() % 20 == 0) {
             double x = baseX + facing.getStepX() * 0.55;
             double z = baseZ + facing.getStepZ() * 0.55;
             serverLevel.sendParticles(ParticleTypes.SMOKE, x, baseY, z, 1, 0.025, 0.015, 0.025, 0.003);

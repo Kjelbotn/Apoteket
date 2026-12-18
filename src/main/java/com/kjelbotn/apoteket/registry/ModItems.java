@@ -33,6 +33,12 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> SPRINKLER = ITEMS.registerSimpleBlockItem("sprinkler", ModBlocks.SPRINKLER);
     public static final DeferredItem<BlockItem> DRYING_RACK = ITEMS.registerSimpleBlockItem("drying_rack", ModBlocks.DRYING_RACK);
 
+    // Renderer-only 3D model used for the sprinkler's independently animated rotor.
+    // Intentionally omitted from the creative tab: it is a visual component, not a craftable item.
+    public static final DeferredItem<Item> SPRINKLER_ROTOR = simple("sprinkler_rotor");
+    // Renderer-only fan hub and blades; intentionally hidden from the creative tab.
+    public static final DeferredItem<Item> VENTILATION_ROTOR = simple("ventilation_rotor");
+
     public static final DeferredItem<Item> FRESH_CANNABIS_BUDS = simple("fresh_cannabis_buds");
     public static final DeferredItem<Item> COCA_LEAVES = simple("coca_leaves");
     public static final DeferredItem<Item> POPPY_PODS = simple("poppy_pods");
