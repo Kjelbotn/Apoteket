@@ -81,6 +81,48 @@ jobs:
                               f"Unresolved texture alias {texture} in {path}"
                           )
 
+          # Model inheritance, blockstate targets and texture files must resolve.
+          all_models = glob.glob("src/main/resources/assets/apoteket/models/**/*.json", recursive=True)
+          def resolve_apoteket_reference(reference, folder, extension, source):
+              if not isinstance(reference, str) or reference.startswith("#"):
+                  return
+              namespace, separator, location = reference.partition(":")
+              if not separator:
+                  namespace, location = "minecraft", reference
+              if namespace != "apoteket":
+                  return
+              target = os.path.join("src/main/resources/assets", namespace, folder,
+                                    location + extension)
+              if not os.path.isfile(target):
+                  raise SystemExit(f"Missing {folder[:-1]} reference {reference} in {source}: {target}")
+
+          for path in all_models:
+              with open(path, encoding="utf-8") as handle:
+                  model = json.load(handle)
+              if model.get("parent"):
+                  resolve_apoteket_reference(model["parent"], "models", ".json", path)
+              for texture in model.get("textures", {}).values():
+                  resolve_apoteket_reference(texture, "textures", ".png", path)
+              for element in model.get("elements", []):
+                  for face in element.get("faces", {}).values():
+                      resolve_apoteket_reference(face.get("texture", ""), "textures", ".png", path)
+
+          blockstate_files = glob.glob("src/main/resources/assets/apoteket/blockstates/*.json")
+          def validate_blockstate_models(value, source):
+              if isinstance(value, dict):
+                  for key, child in value.items():
+                      if key == "model":
+                          resolve_apoteket_reference(child, "models", ".json", source)
+                      else:
+                          validate_blockstate_models(child, source)
+              elif isinstance(value, list):
+                  for child in value:
+                      validate_blockstate_models(child, source)
+
+          for path in blockstate_files:
+              with open(path, encoding="utf-8") as handle:
+                  validate_blockstate_models(json.load(handle), path)
+
           # Fluid inventories must follow the tank/machine when mined.
           for block in ("water_tank", "water_pump", "sprinkler"):
               path = f"src/main/resources/data/apoteket/loot_table/blocks/{block}.json"

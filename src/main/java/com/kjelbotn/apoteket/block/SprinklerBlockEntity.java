@@ -68,7 +68,7 @@ public final class SprinklerBlockEntity extends BlockEntity {
         double angle = LaboratoryMath.sprinklerRotationRadians(gameTime, 0.0F);
 
         // The visible droplets and the irrigation sector use this same angle.
-        if (gameTime % 6L == 0L) {
+        if (gameTime % 10L == 0L) {
             spawnSprayParticles(serverLevel, pos, angle);
         }
 
@@ -87,7 +87,7 @@ public final class SprinklerBlockEntity extends BlockEntity {
      */
     private static void spawnSprayParticles(ServerLevel level, BlockPos pos, double angle) {
         double[] laneAngles = {Math.toRadians(-18.0D), 0.0D, Math.toRadians(18.0D)};
-        double[] distances = {1.05D, 2.20D, 3.35D};
+        double[] distances = {1.55D, 3.15D};
 
         for (int nozzle = 0; nozzle < 2; nozzle++) {
             double nozzleAngle = angle + nozzle * Math.PI;

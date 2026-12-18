@@ -2,6 +2,7 @@ package com.kjelbotn.apoteket.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import com.kjelbotn.apoteket.util.LaboratoryMath;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -44,7 +45,34 @@ public final class WaterPumpBlockEntity extends BlockEntity {
         super(com.kjelbotn.apoteket.registry.ModBlockEntities.WATER_PUMP.get(), pos, state);
     }
 
-    public IFluidHandler getFluidHandler() { return tank; }
+    private final IFluidHandler intakeHandler = new IFluidHandler() {
+        @Override public int getTanks() { return tank.getTanks(); }
+        @Override public FluidStack getFluidInTank(int tankIndex) { return tank.getFluidInTank(tankIndex); }
+        @Override public int getTankCapacity(int tankIndex) { return tank.getTankCapacity(tankIndex); }
+        @Override public boolean isFluidValid(int tankIndex, FluidStack stack) { return tank.isFluidValid(tankIndex, stack); }
+        @Override public int fill(FluidStack resource, FluidAction action) { return tank.fill(resource, action); }
+        @Override public FluidStack drain(FluidStack resource, FluidAction action) { return FluidStack.EMPTY; }
+        @Override public FluidStack drain(int maxDrain, FluidAction action) { return FluidStack.EMPTY; }
+    };
+
+    private final IFluidHandler dischargeHandler = new IFluidHandler() {
+        @Override public int getTanks() { return tank.getTanks(); }
+        @Override public FluidStack getFluidInTank(int tankIndex) { return tank.getFluidInTank(tankIndex); }
+        @Override public int getTankCapacity(int tankIndex) { return tank.getTankCapacity(tankIndex); }
+        @Override public boolean isFluidValid(int tankIndex, FluidStack stack) { return false; }
+        @Override public int fill(FluidStack resource, FluidAction action) { return 0; }
+        @Override public FluidStack drain(FluidStack resource, FluidAction action) { return tank.drain(resource, action); }
+        @Override public FluidStack drain(int maxDrain, FluidAction action) { return tank.drain(maxDrain, action); }
+    };
+
+    /** The rear face accepts water; the front face only exposes water for extraction. */
+    public IFluidHandler getFluidHandler(Direction side) {
+        if (side == null) return null;
+        Direction facing = getBlockState().getValue(WaterPumpBlock.FACING);
+        if (LaboratoryMath.isPumpInputSide(facing, side)) return intakeHandler;
+        if (LaboratoryMath.isPumpOutputSide(facing, side)) return dischargeHandler;
+        return null;
+    }
     public int getAmount() { return tank.getFluidAmount(); }
     public int getCapacity() { return tank.getCapacity(); }
     public int getFillPercent() {

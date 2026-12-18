@@ -2,6 +2,7 @@ package com.kjelbotn.apoteket.util;
 
 import com.kjelbotn.apoteket.block.SprinklerBlockEntity;
 import com.kjelbotn.apoteket.block.WaterPumpBlockEntity;
+import net.minecraft.core.Direction;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -139,6 +140,22 @@ class LaboratoryMathTest {
         assertEquals(40, SprinklerBlockEntity.CAPACITY / SprinklerBlockEntity.WATER_PER_CYCLE);
         assertEquals(3_200, (SprinklerBlockEntity.CAPACITY / SprinklerBlockEntity.WATER_PER_CYCLE)
                 * SprinklerBlockEntity.CYCLE_TICKS);
+    }
+
+    @Test
+    void pumpCapabilitiesAreRestrictedToRearIntakeAndFrontDischarge() {
+        Direction[] facings = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+        for (Direction facing : facings) {
+            Direction rear = facing.getOpposite();
+            assertTrue(LaboratoryMath.isPumpInputSide(facing, rear));
+            assertFalse(LaboratoryMath.isPumpOutputSide(facing, rear));
+            assertTrue(LaboratoryMath.isPumpOutputSide(facing, facing));
+            assertFalse(LaboratoryMath.isPumpInputSide(facing, facing));
+            assertFalse(LaboratoryMath.isPumpInputSide(facing, Direction.UP));
+            assertFalse(LaboratoryMath.isPumpOutputSide(facing, Direction.DOWN));
+        }
+        assertFalse(LaboratoryMath.isPumpInputSide(null, Direction.NORTH));
+        assertFalse(LaboratoryMath.isPumpOutputSide(Direction.NORTH, null));
     }
 
     @Test

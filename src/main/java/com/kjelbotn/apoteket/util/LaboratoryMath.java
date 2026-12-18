@@ -1,5 +1,7 @@
 package com.kjelbotn.apoteket.util;
 
+import net.minecraft.core.Direction;
+
 /**
  * Deterministic calculations shared by laboratory machines.
  * Kept independent of Minecraft state so edge cases can be unit-tested.
@@ -107,6 +109,20 @@ public final class LaboratoryMath {
             }
         }
         return false;
+    }
+
+    /** True only for the rear-facing water intake of a horizontally oriented pump. */
+    public static boolean isPumpInputSide(Direction facing, Direction side) {
+        return facing != null && side != null
+                && facing.getAxis().isHorizontal()
+                && side == facing.getOpposite();
+    }
+
+    /** True only for the front-facing water discharge of a horizontally oriented pump. */
+    public static boolean isPumpOutputSide(Direction facing, Direction side) {
+        return facing != null && side != null
+                && facing.getAxis().isHorizontal()
+                && side == facing;
     }
 
     /** Integer fluid throughput per tick, returning zero for invalid intervals. */
