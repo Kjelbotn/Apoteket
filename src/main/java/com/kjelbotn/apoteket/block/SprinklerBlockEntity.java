@@ -203,7 +203,7 @@ public final class SprinklerBlockEntity extends BlockEntity {
     private void sync() {
         setChanged();
         if (level != null && !level.isClientSide && !isRemoved()) {
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
         }
     }
 

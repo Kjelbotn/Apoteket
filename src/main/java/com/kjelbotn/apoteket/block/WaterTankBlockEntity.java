@@ -56,7 +56,7 @@ public final class WaterTankBlockEntity extends BlockEntity {
      */
     private void sync() {
         if (level != null && !level.isClientSide && !isRemoved()) {
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
         }
     }
 
