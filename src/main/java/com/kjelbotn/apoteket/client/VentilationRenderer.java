@@ -45,7 +45,10 @@ public final class VentilationRenderer implements BlockEntityRenderer<Ventilatio
         poseStack.translate(0.5D, 0.5D, 0.5D);
         poseStack.mulPose(Axis.YP.rotationDegrees(facingAngle));
         poseStack.mulPose(Axis.ZP.rotationDegrees(angle));
-        poseStack.translate(0.0D, 0.0D, -0.465D);
+        // Keep the rotor hub four model units inside the front opening. The
+        // rear shaft (z=5..7 in the rotor model) then remains inside the casing
+        // instead of protruding through its front face.
+        poseStack.translate(0.0D, 0.0D, -0.25D);
         poseStack.translate(-0.5D, -0.5D, -0.5D);
 
         Minecraft.getInstance().getItemRenderer().renderStatic(
