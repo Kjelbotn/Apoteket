@@ -8,10 +8,12 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -20,6 +22,8 @@ public final class WaterPumpBlockEntity extends BlockEntity {
     public static final int CAPACITY = 4_000;
     public static final int TRANSFER_PER_CYCLE = 250;
     public static final int CYCLE_TICKS = 10;
+    public static final int SOURCE_EXTRACTION_TICKS = 40;
+    public static final int SOURCE_BLOCK_VOLUME = 1_000;
 
     private boolean batchingFluidChanges;
     private boolean fluidSyncPending;
@@ -65,13 +69,18 @@ public final class WaterPumpBlockEntity extends BlockEntity {
         IFluidHandler output = level.getCapability(
                 Capabilities.FluidHandler.BLOCK, outputPos, facing.getOpposite());
 
-        // Pull and push are one logical pump cycle. Batch the two tank callbacks
-        // so a full pass-through transfer emits one client update, not two.
+        // Pull and push are one logical pump cycle. Batch tank callbacks so a
+        // pass-through transfer produces one client update instead of two.
         pump.batchingFluidChanges = true;
         try {
             if (input != null && pump.tank.getFluidAmount() < CAPACITY) {
                 FluidUtil.tryFluidTransfer(pump.tank, input, TRANSFER_PER_CYCLE, true);
+            } else if (input == null
+                    && level.getGameTime() % SOURCE_EXTRACTION_TICKS == 0
+                    && pump.tank.getFluidAmount() <= CAPACITY - SOURCE_BLOCK_VOLUME) {
+                pump.pullWorldWaterSource(level, inputPos);
             }
+
             if (output != null && pump.tank.getFluidAmount() > 0) {
                 FluidUtil.tryFluidTransfer(output, pump.tank, TRANSFER_PER_CYCLE, true);
             }
@@ -82,6 +91,26 @@ public final class WaterPumpBlockEntity extends BlockEntity {
                 pump.sync();
             }
         }
+    }
+
+    /**
+     * A mechanical intake can draw a full source block from the world when no
+     * FluidHandler is attached at the rear. Flowing water and waterlogged blocks
+     * are intentionally left untouched; only a real source block is consumed.
+     */
+    private void pullWorldWaterSource(Level level, BlockPos inputPos) {
+        if (!level.hasChunkAt(inputPos) || !level.getBlockState(inputPos).is(Blocks.WATER)
+                || !level.getFluidState(inputPos).isSource()) {
+            return;
+        }
+
+        FluidStack sourceWater = new FluidStack(Fluids.WATER, SOURCE_BLOCK_VOLUME);
+        if (tank.fill(sourceWater, IFluidHandler.FluidAction.SIMULATE) != SOURCE_BLOCK_VOLUME) {
+            return;
+        }
+
+        level.setBlock(inputPos, Blocks.AIR.defaultBlockState(), 3);
+        tank.fill(sourceWater, IFluidHandler.FluidAction.EXECUTE);
     }
 
     private void sync() {
