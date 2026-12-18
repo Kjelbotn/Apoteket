@@ -44,7 +44,7 @@ public final class SprinklerRenderer implements BlockEntityRenderer<SprinklerBlo
         poseStack.translate(-0.5D, -pivotY, -0.5D);
 
         Minecraft.getInstance().getItemRenderer().renderStatic(
-                ROTOR_MODEL, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY,
+                ROTOR_MODEL, ItemDisplayContext.NONE, packedLight, OverlayTexture.NO_OVERLAY,
                 poseStack, buffers, sprinkler.getLevel(), 0
         );
         poseStack.popPose();
