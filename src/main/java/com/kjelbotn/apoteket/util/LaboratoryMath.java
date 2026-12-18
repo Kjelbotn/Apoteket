@@ -59,6 +59,17 @@ public final class LaboratoryMath {
         return radians % (Math.PI * 2.0D);
     }
 
+    /**
+     * Irrigation advances one 72-degree sector per watering pulse. The visible
+     * rotor makes 18 full turns between 80-tick pulses, so its instantaneous
+     * angle alone would otherwise irrigate the same sector every time.
+     */
+    public static double sprinklerIrrigationAngleRadians(long gameTime, int cycleTicks) {
+        if (cycleTicks <= 0) return 0.0D;
+        long pulse = Math.floorDiv(gameTime, cycleTicks);
+        return Math.floorMod(pulse, 5L) * (Math.PI * 2.0D / 5.0D);
+    }
+
     /** The ventilation fan turns at 4.5 revolutions per second, smoothly interpolated. */
     public static float ventilationRotationDegrees(long gameTime, float partialTick) {
         double ticks = Math.floorMod(gameTime, VENTILATION_ROTATION_PERIOD_TICKS) + partialTick;
@@ -85,9 +96,8 @@ public final class LaboratoryMath {
     }
 
     /**
-     * A two-nozzle sprinkler pulses every 80 ticks and completes one rotor
-     * revolution every 800 ticks. Opposing nozzles mean ten pulses cover five
-     * distinct spray axes around the full circle in 72-degree steps.
+     * Five irrigation pulses cover the full circle in 72-degree steps. The
+     * two opposing nozzles cover both ends of each spray axis.
      */
     public static boolean isCoveredDuringSprinklerCycle(int dx, int dz, double halfAngle) {
         for (int pulse = 0; pulse < 5; pulse++) {
