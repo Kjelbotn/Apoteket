@@ -5,7 +5,8 @@
     "metal": "minecraft:block/iron_block",
     "glass": "minecraft:block/glass",
     "water": "apoteket:block/water_tank_level_8",
-    "top": "apoteket:block/water_tank_top"
+    "top": "apoteket:block/water_tank_top",
+    "brass": "minecraft:block/cut_copper"
   },
   "elements": [
     {
