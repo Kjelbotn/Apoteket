@@ -1,5 +1,7 @@
 package com.kjelbotn.apoteket.util;
 
+import com.kjelbotn.apoteket.block.SprinklerBlockEntity;
+import com.kjelbotn.apoteket.block.WaterPumpBlockEntity;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -41,7 +43,6 @@ class LaboratoryMathTest {
 
     @Test
     void airflowMustReachTheRackFromTheFront() {
-        // East-facing fan: positive X is downstream.
         assertTrue(LaboratoryMath.isInsideAirflow(1, 0, 0, 1, 0));
         assertTrue(LaboratoryMath.isInsideAirflow(4, 2, 2, 1, 0));
         assertTrue(LaboratoryMath.isInsideAirflow(2, -2, -1, 1, 0));
@@ -65,6 +66,7 @@ class LaboratoryMathTest {
         assertEquals(0.0D, LaboratoryMath.sprinklerRotationRadians(400, 0.0F), 1.0E-9);
         assertEquals(Math.PI / 400.0D,
                 LaboratoryMath.sprinklerRotationRadians(0, 0.5F), 1.0E-9);
+        assertEquals(0.9D, LaboratoryMath.SPRINKLER_ROTATION_DEGREES_PER_TICK, 1.0E-9);
     }
 
     @Test
@@ -87,10 +89,36 @@ class LaboratoryMathTest {
     }
 
     @Test
-    void sprayArcHandlesAngleWrapAndTheSprinklerCenter() {
+    void fiveSprinklerPulseDirectionsCoverTheFullCircle() {
         double halfAngle = Math.toRadians(26.0D);
-        assertTrue(LaboratoryMath.isInsideSprayArc(4, -1, Math.toRadians(350), halfAngle));
-        assertTrue(LaboratoryMath.isInsideSprayArc(0, 0, 0.0D, halfAngle));
-        assertFalse(LaboratoryMath.isInsideSprayArc(0, -4, 0.0D, halfAngle));
+        for (int degrees = 0; degrees < 360; degrees++) {
+            double angle = Math.toRadians(degrees);
+            int dx = (int) Math.round(Math.cos(angle) * 4.0D);
+            int dz = (int) Math.round(Math.sin(angle) * 4.0D);
+            assertTrue(LaboratoryMath.isCoveredDuringSprinklerCycle(dx, dz, halfAngle),
+                    "spray sequence should cover direction " + degrees + " degrees");
+        }
+    }
+
+    @Test
+    void sprinklerPulseConsumptionMatchesFortyPulsesPerFullTank() {
+        assertEquals(40, SprinklerBlockEntity.CAPACITY / SprinklerBlockEntity.WATER_PER_CYCLE);
+        assertEquals(3_200, (SprinklerBlockEntity.CAPACITY / SprinklerBlockEntity.WATER_PER_CYCLE)
+                * SprinklerBlockEntity.CYCLE_TICKS);
+    }
+
+    @Test
+    void naturalWaterIntakeAndPumpOutputHaveBalancedThroughput() {
+        int sourceRate = LaboratoryMath.fluidRatePerTick(
+                WaterPumpBlockEntity.SOURCE_BLOCK_VOLUME,
+                WaterPumpBlockEntity.SOURCE_EXTRACTION_TICKS
+        );
+        int outputRate = LaboratoryMath.fluidRatePerTick(
+                WaterPumpBlockEntity.TRANSFER_PER_CYCLE,
+                WaterPumpBlockEntity.CYCLE_TICKS
+        );
+        assertEquals(25, sourceRate);
+        assertEquals(sourceRate, outputRate);
+        assertEquals(0, LaboratoryMath.fluidRatePerTick(100, 0));
     }
 }

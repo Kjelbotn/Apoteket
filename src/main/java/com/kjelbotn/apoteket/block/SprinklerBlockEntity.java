@@ -24,7 +24,6 @@ public final class SprinklerBlockEntity extends BlockEntity {
     public static final int CYCLE_TICKS = 80;
     public static final int WATERING_RADIUS = 4;
     public static final int WATERING_DEPTH = 4;
-    public static final double ROTATION_DEGREES_PER_TICK = 0.9D;
     public static final double SPRAY_HALF_ANGLE_DEGREES = 26.0D;
 
     private final FluidTank tank = new FluidTank(CAPACITY, stack -> stack.is(Fluids.WATER)) {
@@ -68,34 +67,59 @@ public final class SprinklerBlockEntity extends BlockEntity {
         long gameTime = level.getGameTime();
         double angle = LaboratoryMath.sprinklerRotationRadians(gameTime, 0.0F);
 
-        // The visual rotor and the server-side spray use the same game-time angle.
-        // This keeps the visible nozzles aligned with the area that receives water.
-        if (gameTime % 4L == 0L) {
+        // The visible droplets and the irrigation sector use this same angle.
+        if (gameTime % 6L == 0L) {
             spawnSprayParticles(serverLevel, pos, angle);
         }
 
         if (gameTime % CYCLE_TICKS == 0L) {
             sprinkler.lastWateredBlocks = waterNearbySoil(level, pos, angle);
             int consumed = Math.min(WATER_PER_CYCLE, sprinkler.tank.getFluidAmount());
-            // FluidTank.onContentsChanged also syncs lastWateredBlocks, which is
-            // assigned above. Avoid a second redundant block update here.
+            // FluidTank.onContentsChanged also syncs lastWateredBlocks, assigned above.
             sprinkler.tank.drain(consumed, IFluidHandler.FluidAction.EXECUTE);
         }
     }
 
+    /**
+     * Two opposing nozzles produce three fine water lanes each. Droplets are
+     * distributed along the visible arc, and each lane stops at the first wall.
+     */
     private static void spawnSprayParticles(ServerLevel level, BlockPos pos, double angle) {
+        double[] laneAngles = {Math.toRadians(-18.0D), 0.0D, Math.toRadians(18.0D)};
+        double[] distances = {1.05D, 2.20D, 3.35D};
+
         for (int nozzle = 0; nozzle < 2; nozzle++) {
             double nozzleAngle = angle + nozzle * Math.PI;
-            double dx = Math.cos(nozzleAngle);
-            double dz = Math.sin(nozzleAngle);
-            double x = pos.getX() + 0.5 + dx * 0.43;
-            double y = pos.getY() + 0.82;
-            double z = pos.getZ() + 0.5 + dz * 0.43;
+            double baseX = Math.cos(nozzleAngle);
+            double baseZ = Math.sin(nozzleAngle);
 
-            level.sendParticles(ParticleTypes.SPLASH, x, y, z, 0,
-                    dx * 0.075, 0.018, dz * 0.075, 1.0);
-            level.sendParticles(ParticleTypes.FALLING_WATER, x, y, z, 0,
-                    dx * 0.055, -0.012, dz * 0.055, 1.0);
+            level.sendParticles(ParticleTypes.SPLASH,
+                    pos.getX() + 0.5D + baseX * 0.40D,
+                    pos.getY() + 0.82D,
+                    pos.getZ() + 0.5D + baseZ * 0.40D,
+                    0, baseX * 0.08D, 0.025D, baseZ * 0.08D, 1.0D);
+
+            for (double laneOffset : laneAngles) {
+                double laneAngle = nozzleAngle + laneOffset;
+                double dx = Math.cos(laneAngle);
+                double dz = Math.sin(laneAngle);
+                boolean laneBlocked = false;
+
+                for (double distance : distances) {
+                    int rayX = (int) Math.round(dx * distance);
+                    int rayZ = (int) Math.round(dz * distance);
+                    if (laneBlocked || !hasClearSprayPath(level, pos, rayX, rayZ)) {
+                        laneBlocked = true;
+                        continue;
+                    }
+
+                    double x = pos.getX() + 0.5D + dx * distance;
+                    double y = pos.getY() + 0.72D - distance * 0.11D;
+                    double z = pos.getZ() + 0.5D + dz * distance;
+                    level.sendParticles(ParticleTypes.FALLING_WATER, x, y, z, 0,
+                            dx * 0.07D, -0.018D, dz * 0.07D, 1.0D);
+                }
+            }
         }
     }
 
@@ -151,7 +175,7 @@ public final class SprinklerBlockEntity extends BlockEntity {
         int steps = Math.max(Math.abs(dx), Math.abs(dz)) * 2;
         if (steps <= 1) return true;
 
-        for (int step = 1; step < steps; step++) {
+        for (int step = 1; step <= steps; step++) {
             double fraction = step / (double) steps;
             int x = (int) Math.floor(origin.getX() + 0.5D + dx * fraction);
             int z = (int) Math.floor(origin.getZ() + 0.5D + dz * fraction);

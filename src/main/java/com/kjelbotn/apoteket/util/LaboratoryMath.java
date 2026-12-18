@@ -1,19 +1,19 @@
 package com.kjelbotn.apoteket.util;
 
 /**
- * Small, deterministic calculations shared by laboratory machines.
- * Kept independent of Minecraft state so the edge cases can be unit-tested.
+ * Deterministic calculations shared by laboratory machines.
+ * Kept independent of Minecraft state so edge cases can be unit-tested.
  */
 public final class LaboratoryMath {
     public static final int TANK_VISUAL_LEVELS = 8;
     public static final int SPRINKLER_ROTATION_PERIOD_TICKS = 400;
+    public static final double SPRINKLER_ROTATION_DEGREES_PER_TICK = 0.9D;
 
     private LaboratoryMath() {}
 
     /**
      * Returns the number of complete 1/8 tank bands. A partially filled band
-     * is not displayed as a complete band, avoiding a nearly empty tank
-     * appearing 12.5% full.
+     * is not displayed as a complete band.
      */
     public static int tankFillLevel(int amount, int capacity) {
         if (capacity <= 0) return 0;
@@ -50,7 +50,7 @@ public final class LaboratoryMath {
     /** The sprinkler's rotor turns at 3 RPM, returning an angle in radians. */
     public static double sprinklerRotationRadians(long gameTime, float partialTick) {
         double ticks = Math.floorMod(gameTime, SPRINKLER_ROTATION_PERIOD_TICKS) + partialTick;
-        return ticks * (Math.PI * 2.0D / SPRINKLER_ROTATION_PERIOD_TICKS);
+        return Math.toRadians(ticks * SPRINKLER_ROTATION_DEGREES_PER_TICK);
     }
 
     public static boolean isWithinSprinklerRadius(int dx, int dz, int radius) {
@@ -69,5 +69,26 @@ public final class LaboratoryMath {
                 Math.cos(targetAngle - sprayAngle)
         ));
         return difference <= halfAngle || Math.PI - difference <= halfAngle;
+    }
+
+    /**
+     * A two-nozzle sprinkler pulses every 80 ticks and completes one turn in
+     * 400 ticks. Because the nozzles oppose one another, the five pulse angles
+     * cover the circle in 36-degree axis steps.
+     */
+    public static boolean isCoveredDuringSprinklerCycle(int dx, int dz, double halfAngle) {
+        for (int pulse = 0; pulse < 5; pulse++) {
+            double angle = pulse * (Math.PI * 2.0D / 5.0D);
+            if (isInsideSprayArc(dx, dz, angle, halfAngle)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Integer fluid throughput per tick, returning zero for invalid intervals. */
+    public static int fluidRatePerTick(int millibuckets, int ticks) {
+        if (millibuckets <= 0 || ticks <= 0) return 0;
+        return millibuckets / ticks;
     }
 }
