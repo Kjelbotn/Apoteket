@@ -3,6 +3,7 @@
   "textures": {
     "particle": "apoteket:block/lab_bench_side",
     "metal": "apoteket:block/lab_bench_side",
+    "side": "apoteket:block/lab_bench_side",
     "front": "apoteket:block/lab_bench_front",
     "top": "apoteket:block/lab_bench_top",
     "screen": "apoteket:block/lab_bench_console",
