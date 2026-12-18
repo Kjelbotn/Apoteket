@@ -14,7 +14,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.Containers;
+import net.minecraft.world.Containers;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class DryingRackBlockEntity extends BlockEntity {
