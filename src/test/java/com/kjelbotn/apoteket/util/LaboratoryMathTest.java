@@ -60,13 +60,15 @@ class LaboratoryMathTest {
     }
 
     @Test
-    void sprinklerRotorMakesOneSmoothTurnEveryTwentySeconds() {
+    void sprinklerRotorTurnsAtFourAndAHalfRevolutionsPerSecond() {
         assertEquals(0.0D, LaboratoryMath.sprinklerRotationRadians(0, 0.0F), 1.0E-9);
-        assertEquals(Math.PI, LaboratoryMath.sprinklerRotationRadians(200, 0.0F), 1.0E-9);
-        assertEquals(0.0D, LaboratoryMath.sprinklerRotationRadians(400, 0.0F), 1.0E-9);
-        assertEquals(Math.PI / 400.0D,
+        // 4.5 rotations/second at 20 ticks/second = 81 degrees per tick.
+        assertEquals(Math.PI / 2.0D, LaboratoryMath.sprinklerRotationRadians(10, 0.0F), 1.0E-9);
+        assertEquals(Math.PI, LaboratoryMath.sprinklerRotationRadians(20, 0.0F), 1.0E-9);
+        assertEquals(Math.toRadians(40.5D),
                 LaboratoryMath.sprinklerRotationRadians(0, 0.5F), 1.0E-9);
-        assertEquals(0.9D, LaboratoryMath.SPRINKLER_ROTATION_DEGREES_PER_TICK, 1.0E-9);
+        assertEquals(0.0D, LaboratoryMath.sprinklerRotationRadians(800, 0.0F), 1.0E-9);
+        assertEquals(81.0D, LaboratoryMath.SPRINKLER_ROTATION_DEGREES_PER_TICK, 1.0E-9);
     }
 
     @Test
