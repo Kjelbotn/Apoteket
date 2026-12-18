@@ -4,7 +4,7 @@ RockThatDrugs is a Minecraft 1.21.1 NeoForge mod with botanical crops, a modular
 
 ## Current status
 
-**Version 1.2.4.** CI runs the Gradle build, automated unit tests, resource JSON validation and machine loot-table checks. Full in-game testing remains a separate step.
+**Version 1.2.5.** CI runs the Gradle build, automated unit tests, resource JSON validation and machine loot-table checks. Full in-game testing remains a separate step.
 
 ## Target platform
 
@@ -16,13 +16,13 @@ RockThatDrugs is a Minecraft 1.21.1 NeoForge mod with botanical crops, a modular
 ## Farming and laboratory systems
 
 - Six plantable crops with vanilla farmland support and moisture-aware Laboratory Planters.
-- Laboratory Planters show dry/wet states, match farmland crop height, accept water buckets, and receive gradual irrigation pulses from sprinklers.
-- Laboratory Grow Light and a separate Laboratory Bench with a dedicated 3×3 crafting interaction.
+- Laboratory Planters use an open-top, reinforced 3D trough with a recessed soil bed, drain fittings and corner brackets; they show dry/wet states, match farmland crop height, accept water buckets, and receive gradual irrigation pulses from sprinklers.
+- Laboratory Grow Light with a framed, multi-strip 3D diffuser, side cooling fins and mounting hardware; a separate Laboratory Bench has a dedicated 3×3 crafting interaction and modeled drawers, handles, feet and lower shelf.
 - Ventilation Unit with visible directional airflow. Drying Rack receives its speed bonus only when it is inside the active fan's forward airflow corridor.
-- Environmental Controller reports nearby equipment, wet and dry planters, vanilla farmland moisture, enabled pumps, pressurised sprinklers, and stored water against total installed capacity.
+- Environmental Controller has a raised physical display bezel, tactile controls, status lamps, side cooling louvers, a rotary selector and rear cable gland. It reports nearby equipment, wet and dry planters, vanilla farmland moisture, enabled pumps, pressurised sprinklers, and stored water against total installed capacity.
 - Water Tank stores exactly 16,000 mB (16 standard buckets). Its eight visual bands advance only after each complete 2,000 mB segment; right-click reports exact mB and percentage. Breaking the tank preserves its fluid contents in the dropped block item.
 - Water Pump has a 4,000 mB buffer and transfers 250 mB every 10 ticks. Its rear-facing port accepts water from FluidHandlers, or consumes a full 1,000 mB vanilla water source every 40 ticks when no handler is connected. Its front-facing port only allows water extraction; the other sides are closed. The buffer is preserved when picked up.
-- Sprinkler stores 2,000 mB, consumes up to 50 mB every 80 ticks, rotates its two-nozzle head smoothly at 270 RPM while water remains, and waters vanilla farmland or Laboratory Planters in a four-block circular radius. Both the horizontal spray and falling water path must be unobstructed. Its stored water is preserved when picked up.
+- Sprinkler has a modeled pressure gauge, metal fasteners and rear water inlet; it stores 2,000 mB, consumes up to 50 mB every 80 ticks, rotates its two-nozzle head smoothly at 270 RPM while water remains, and waters vanilla farmland or Laboratory Planters in a four-block circular radius. Both the horizontal spray and falling water path must be unobstructed. Its stored water is preserved when picked up.
 - Four-slot Drying Rack visibly transitions harvested items from wet to dry, suspends them from four metal hanging cords, and smoothly scales them down as they dry. Base drying time is 2,400 ticks (2 minutes); an active, correctly directed nearby Ventilation Unit halves it to 1,200 ticks (1 minute).
 - Furnace drying recipes remain available as an alternative.
 

@@ -123,6 +123,25 @@ jobs:
               with open(path, encoding="utf-8") as handle:
                   validate_blockstate_models(json.load(handle), path)
 
+          # Key laboratory blocks must retain a genuinely multi-part 3D assembly.
+          required_3d_elements = {
+              "lab_grow_light.json": 16,
+              "environmental_controller.json": 18,
+              "lab_planter.json": 20,
+              "lab_bench.json": 18,
+              "sprinkler_base.json": 20,
+          }
+          for model_name, minimum_elements in required_3d_elements.items():
+              path = f"src/main/resources/assets/apoteket/models/block/{model_name}"
+              with open(path, encoding="utf-8") as handle:
+                  model = json.load(handle)
+              actual = len(model.get("elements", []))
+              if actual < minimum_elements:
+                  raise SystemExit(
+                      f"3D geometry regression in {model_name}: "
+                      f"expected at least {minimum_elements} cuboids, found {actual}"
+                  )
+
           # Fluid inventories must follow the tank/machine when mined.
           for block in ("water_tank", "water_pump", "sprinkler"):
               path = f"src/main/resources/data/apoteket/loot_table/blocks/{block}.json"
