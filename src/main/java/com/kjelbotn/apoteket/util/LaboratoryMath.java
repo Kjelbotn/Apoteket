@@ -55,7 +55,8 @@ public final class LaboratoryMath {
     /** The sprinkler's rotor turns at 4.5 revolutions per second, returning an interpolated angle in radians. */
     public static double sprinklerRotationRadians(long gameTime, float partialTick) {
         double ticks = Math.floorMod(gameTime, SPRINKLER_ROTATION_PERIOD_TICKS) + partialTick;
-        return Math.toRadians(ticks * SPRINKLER_ROTATION_DEGREES_PER_TICK);
+        double radians = Math.toRadians(ticks * SPRINKLER_ROTATION_DEGREES_PER_TICK);
+        return radians % (Math.PI * 2.0D);
     }
 
     /** The ventilation fan turns at 4.5 revolutions per second, smoothly interpolated. */
@@ -84,9 +85,9 @@ public final class LaboratoryMath {
     }
 
     /**
-     * A two-nozzle sprinkler pulses every 80 ticks and completes one turn in
-     * 400 ticks. Because the nozzles oppose one another, the five pulse angles
-     * cover the circle in 72-degree axis steps.
+     * A two-nozzle sprinkler pulses every 80 ticks and completes one rotor
+     * revolution every 800 ticks. Opposing nozzles mean ten pulses cover five
+     * distinct spray axes around the full circle in 72-degree steps.
      */
     public static boolean isCoveredDuringSprinklerCycle(int dx, int dz, double halfAngle) {
         for (int pulse = 0; pulse < 5; pulse++) {
