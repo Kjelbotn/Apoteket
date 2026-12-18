@@ -2,7 +2,8 @@
   "ambientocclusion": true,
   "textures": {
     "particle": "apoteket:block/drying_rack_side",
-    "wood": "apoteket:block/drying_rack_side"
+    "wood": "apoteket:block/drying_rack_side",
+    "cord": "minecraft:block/chain"
   },
   "elements": [
     {
@@ -226,6 +227,134 @@
         },
         "east": {
           "texture": "#wood"
+        }
+      }
+    },
+    {
+      "from": [
+        3.04,
+        8.35,
+        6.28
+      ],
+      "to": [
+        3.36,
+        10.35,
+        6.72
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cord"
+        },
+        "up": {
+          "texture": "#cord"
+        },
+        "north": {
+          "texture": "#cord"
+        },
+        "south": {
+          "texture": "#cord"
+        },
+        "west": {
+          "texture": "#cord"
+        },
+        "east": {
+          "texture": "#cord"
+        }
+      }
+    },
+    {
+      "from": [
+        6.24,
+        8.35,
+        6.28
+      ],
+      "to": [
+        6.56,
+        10.35,
+        6.72
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cord"
+        },
+        "up": {
+          "texture": "#cord"
+        },
+        "north": {
+          "texture": "#cord"
+        },
+        "south": {
+          "texture": "#cord"
+        },
+        "west": {
+          "texture": "#cord"
+        },
+        "east": {
+          "texture": "#cord"
+        }
+      }
+    },
+    {
+      "from": [
+        9.44,
+        8.35,
+        6.28
+      ],
+      "to": [
+        9.76,
+        10.35,
+        6.72
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cord"
+        },
+        "up": {
+          "texture": "#cord"
+        },
+        "north": {
+          "texture": "#cord"
+        },
+        "south": {
+          "texture": "#cord"
+        },
+        "west": {
+          "texture": "#cord"
+        },
+        "east": {
+          "texture": "#cord"
+        }
+      }
+    },
+    {
+      "from": [
+        12.64,
+        8.35,
+        6.28
+      ],
+      "to": [
+        12.96,
+        10.35,
+        6.72
+      ],
+      "faces": {
+        "down": {
+          "texture": "#cord"
+        },
+        "up": {
+          "texture": "#cord"
+        },
+        "north": {
+          "texture": "#cord"
+        },
+        "south": {
+          "texture": "#cord"
+        },
+        "west": {
+          "texture": "#cord"
+        },
+        "east": {
+          "texture": "#cord"
         }
       }
     }

@@ -43,6 +43,17 @@ class LaboratoryMathTest {
     }
 
     @Test
+    void dryingItemScaleChangesSmoothlyAndClampsInvalidProgress() {
+        assertEquals(0.40F, LaboratoryMath.dryingItemScale(0.0F), 1.0E-6F);
+        assertEquals(0.37F, LaboratoryMath.dryingItemScale(0.5F), 1.0E-6F);
+        assertEquals(0.34F, LaboratoryMath.dryingItemScale(1.0F), 1.0E-6F);
+        assertEquals(0.40F, LaboratoryMath.dryingItemScale(-1.0F), 1.0E-6F);
+        assertEquals(0.34F, LaboratoryMath.dryingItemScale(2.0F), 1.0E-6F);
+        assertEquals(0.40F, LaboratoryMath.dryingItemScale(Float.NaN), 1.0E-6F);
+        assertEquals(0.40F, LaboratoryMath.dryingItemScale(Float.POSITIVE_INFINITY), 1.0E-6F);
+    }
+
+    @Test
     void airflowMustReachTheRackFromTheFront() {
         assertTrue(LaboratoryMath.isInsideAirflow(1, 0, 0, 1, 0));
         assertTrue(LaboratoryMath.isInsideAirflow(4, 2, 2, 1, 0));

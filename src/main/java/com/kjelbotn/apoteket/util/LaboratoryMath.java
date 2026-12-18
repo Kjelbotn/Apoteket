@@ -35,6 +35,17 @@ public final class LaboratoryMath {
         return (int) (((long) clamped * 100L + capacity / 2L) / capacity);
     }
 
+    /**
+     * Smoothly shrinks hanging items as moisture leaves them. Invalid progress
+     * values fall back to the fresh-item size instead of propagating NaN to the renderer.
+     */
+    public static float dryingItemScale(float progress) {
+        float safeProgress = Float.isFinite(progress)
+                ? Math.max(0.0F, Math.min(1.0F, progress))
+                : 0.0F;
+        return 0.40F - safeProgress * 0.06F;
+    }
+
     /** One progress unit per tick normally, two with effective airflow. */
     public static int dryingRate(boolean ventilated) {
         return ventilated ? 2 : 1;

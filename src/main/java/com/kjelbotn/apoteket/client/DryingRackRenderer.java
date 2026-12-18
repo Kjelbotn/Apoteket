@@ -1,6 +1,7 @@
 package com.kjelbotn.apoteket.client;
 
 import com.kjelbotn.apoteket.block.DryingRackBlockEntity;
+import com.kjelbotn.apoteket.util.LaboratoryMath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -29,7 +30,7 @@ public final class DryingRackRenderer implements BlockEntityRenderer<DryingRackB
 
             float progress = rack.getProgress(slot) / (float) DryingRackBlockEntity.DRYING_TICKS;
             double x = 0.20 + slot * 0.20;
-            double y = 0.43;
+            double y = 0.33;
             double z = 0.50;
 
             poseStack.pushPose();
@@ -38,10 +39,10 @@ public final class DryingRackRenderer implements BlockEntityRenderer<DryingRackB
             float gentleSway = (float) Math.sin(animationTime * 0.045D + slot * 1.3D) * 1.5F;
             poseStack.translate(x, y + gentleBob, z);
             poseStack.mulPose(Axis.ZP.rotationDegrees(gentleSway));
-            float scale = progress >= 0.66F ? 0.34F : 0.40F - progress * 0.04F;
+            float scale = LaboratoryMath.dryingItemScale(progress);
             poseStack.scale(scale, scale, scale);
             Minecraft.getInstance().getItemRenderer().renderStatic(
-                    item, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY,
+                    item, ItemDisplayContext.NONE, packedLight, OverlayTexture.NO_OVERLAY,
                     poseStack, buffers, rack.getLevel(), slot
             );
             poseStack.popPose();

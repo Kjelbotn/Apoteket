@@ -62,7 +62,10 @@ public final class WaterPumpBlock extends BaseEntityBlock {
         if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection())) {
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        // A failed bucket interaction on a closed face must not fall through
+        // to useWithoutItem(), which toggles the pump. Empty-hand clicks still
+        // toggle it; only the real intake/output faces accept fluid containers.
+        return ItemInteractionResult.FAIL;
     }
 
     @Override
