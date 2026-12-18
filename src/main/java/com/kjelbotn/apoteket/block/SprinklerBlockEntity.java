@@ -9,8 +9,8 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -19,6 +19,8 @@ public final class SprinklerBlockEntity extends BlockEntity {
     public static final int CAPACITY = 2_000;
     public static final int WATER_PER_CYCLE = 50;
     public static final int CYCLE_TICKS = 80;
+    /** A quarter-turn every five seconds gives a calm, approximately 3 RPM sweep. */
+    public static final int ROTATION_STEP_TICKS = 100;
 
     private final FluidTank tank = new FluidTank(CAPACITY, stack -> stack.is(Fluids.WATER)) {
         @Override
@@ -45,8 +47,8 @@ public final class SprinklerBlockEntity extends BlockEntity {
 
         long time = level.getGameTime();
 
-        // The two-nozzle rotor advances in quarter turns while the head is pressurised.
-        if (time % 8 == 0) {
+        // The two-nozzle rotor moves slowly instead of snapping around several times a second.
+        if (time % ROTATION_STEP_TICKS == 0) {
             int nextRotation = (state.getValue(SprinklerBlock.ROTATION) + 1) & 3;
             level.setBlock(pos, state.setValue(SprinklerBlock.ROTATION, nextRotation), 3);
             state = level.getBlockState(pos);
@@ -78,18 +80,31 @@ public final class SprinklerBlockEntity extends BlockEntity {
 
     private static void waterNearbyPlanters(Level level, BlockPos sprinklerPos) {
         // A ceiling-mounted sprinkler waters planters up to four blocks below it.
+        // Solid blocks between the nozzles and a planter stop the water.
         for (int dx = -3; dx <= 3; dx++) {
             for (int dz = -3; dz <= 3; dz++) {
                 if (dx * dx + dz * dz > 13) continue;
                 for (int dy = 1; dy <= 4; dy++) {
                     BlockPos target = sprinklerPos.offset(dx, -dy, dz);
-                    if (!level.hasChunkAt(target)) continue;
+                    if (!level.hasChunkAt(target) || !hasClearWaterPath(level, sprinklerPos, target)) {
+                        continue;
+                    }
                     if (level.getBlockState(target).getBlock() instanceof LabPlanterBlock) {
                         LabPlanterBlock.addMoisture(level, target, 2);
                     }
                 }
             }
         }
+    }
+
+    private static boolean hasClearWaterPath(Level level, BlockPos sprinklerPos, BlockPos target) {
+        for (int y = sprinklerPos.getY() - 1; y > target.getY(); y--) {
+            BlockPos between = new BlockPos(target.getX(), y, target.getZ());
+            if (!level.hasChunkAt(between) || level.getBlockState(between).blocksMotion()) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private void sync() {

@@ -22,7 +22,7 @@ RockThatDrugs is a Minecraft 1.21.1 NeoForge mod with botanical crops, a modular
 - Environmental Controller reports nearby equipment, wet and dry planters, enabled pumps, pressurised sprinklers, and stored water against total installed capacity.
 - Water Tank stores exactly 16,000 mB (16 standard buckets). Its eight visual bands advance only after each complete 2,000 mB segment; right-click reports exact mB and percentage.
 - Water Pump has a 4,000 mB buffer, transfers 250 mB every 10 ticks from its intake side toward its discharge side, and synchronises buffer changes to clients.
-- Sprinkler stores 2,000 mB, consumes 50 mB every 80 ticks, rotates its twin-nozzle head, sends directional water droplets, and gradually increases moisture in nearby planters.
+- Sprinkler stores 2,000 mB, consumes 50 mB every 80 ticks, slowly advances its twin-nozzle rotor, sends directional water droplets, and waters nearby planters only when there is an unobstructed path.
 - Four-slot Drying Rack visibly transitions harvested items from wet to dry. Base drying time is 2,400 ticks (2 minutes); an active, correctly directed nearby Ventilation Unit halves it to 1,200 ticks (1 minute).
 - Furnace drying recipes remain available as an alternative.
 
