@@ -35,9 +35,13 @@ public final class SprinklerRenderer implements BlockEntityRenderer<SprinklerBlo
         );
 
         poseStack.pushPose();
-        poseStack.translate(0.5D, 0.0D, 0.5D);
+        // The rotor hub is centred at y=12/16 in the base model.
+        // Rotating around the block's bottom made the entire head orbit outside
+        // the machine instead of spinning on its fixed vertical shaft.
+        final double pivotY = 12.0D / 16.0D;
+        poseStack.translate(0.5D, pivotY, 0.5D);
         poseStack.mulPose(Axis.YP.rotationDegrees(angle));
-        poseStack.translate(-0.5D, 0.0D, -0.5D);
+        poseStack.translate(-0.5D, -pivotY, -0.5D);
 
         Minecraft.getInstance().getItemRenderer().renderStatic(
                 ROTOR_MODEL, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY,
