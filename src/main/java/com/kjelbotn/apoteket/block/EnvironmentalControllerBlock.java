@@ -9,6 +9,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
@@ -24,6 +25,8 @@ public final class EnvironmentalControllerBlock extends Block {
 
         int planters = 0;
         int wetPlanters = 0;
+        int farmland = 0;
+        int moistFarmland = 0;
         int vents = 0;
         int activeVents = 0;
         int lights = 0;
@@ -49,6 +52,10 @@ public final class EnvironmentalControllerBlock extends Block {
                     if (nearby.is(ModBlocks.LAB_PLANTER.get())) {
                         planters++;
                         if (nearby.getValue(LabPlanterBlock.MOISTURE) > 0) wetPlanters++;
+                    }
+                    if (nearby.getBlock() instanceof FarmBlock) {
+                        farmland++;
+                        if (nearby.getValue(FarmBlock.MOISTURE) > 0) moistFarmland++;
                     }
                     if (nearby.is(ModBlocks.VENTILATION_UNIT.get())) {
                         vents++;
@@ -84,11 +91,13 @@ public final class EnvironmentalControllerBlock extends Block {
         }
 
         int dryPlanters = planters - wetPlanters;
+        int dryFarmland = farmland - moistFarmland;
         int waterPercent = LaboratoryMath.percent(storedWater, totalCapacity);
         player.displayClientMessage(Component.translatable(
                 "message.apoteket.environment_report",
                 blockLight, lights, activeVents, vents,
                 planters, wetPlanters, dryPlanters,
+                farmland, moistFarmland, dryFarmland,
                 sprinklers, readySprinklers,
                 pumps, activePumps, tanks,
                 storedWater, totalCapacity, waterPercent, dryingRacks

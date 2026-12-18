@@ -10,8 +10,10 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 @EventBusSubscriber(modid = Apoteket.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ClientRenderers {
     private ClientRenderers() {}
+
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.DRYING_RACK.get(), DryingRackRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.SPRINKLER.get(), SprinklerRenderer::new);
     }
 }

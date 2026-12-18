@@ -6,6 +6,7 @@ package com.kjelbotn.apoteket.util;
  */
 public final class LaboratoryMath {
     public static final int TANK_VISUAL_LEVELS = 8;
+    public static final int SPRINKLER_ROTATION_PERIOD_TICKS = 400;
 
     private LaboratoryMath() {}
 
@@ -44,5 +45,29 @@ public final class LaboratoryMath {
                 && forwardDistance <= 4
                 && lateralDistance <= 2
                 && Math.abs(relativeY) <= 2;
+    }
+
+    /** The sprinkler's rotor turns at 3 RPM, returning an angle in radians. */
+    public static double sprinklerRotationRadians(long gameTime, float partialTick) {
+        double ticks = Math.floorMod(gameTime, SPRINKLER_ROTATION_PERIOD_TICKS) + partialTick;
+        return ticks * (Math.PI * 2.0D / SPRINKLER_ROTATION_PERIOD_TICKS);
+    }
+
+    public static boolean isWithinSprinklerRadius(int dx, int dz, int radius) {
+        return (long) dx * dx + (long) dz * dz <= (long) radius * radius;
+    }
+
+    /**
+     * Checks a two-nozzle spray axis. The second nozzle points exactly opposite
+     * the first; the half-angle is applied to both sides of that axis.
+     */
+    public static boolean isInsideSprayArc(int dx, int dz, double sprayAngle, double halfAngle) {
+        if (dx == 0 && dz == 0) return true;
+        double targetAngle = Math.atan2(dz, dx);
+        double difference = Math.abs(Math.atan2(
+                Math.sin(targetAngle - sprayAngle),
+                Math.cos(targetAngle - sprayAngle)
+        ));
+        return difference <= halfAngle || Math.PI - difference <= halfAngle;
     }
 }
