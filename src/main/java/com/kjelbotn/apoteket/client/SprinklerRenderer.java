@@ -15,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * Client-only rotor animation. The sprinkler head is a mechanical part and
- * continues to rotate even while the water supply is empty.
+ * rotates only while the tank contains water, and stops immediately when empty.
  */
 public final class SprinklerRenderer implements BlockEntityRenderer<SprinklerBlockEntity> {
     private static final ItemStack ROTOR_MODEL = new ItemStack(ModItems.SPRINKLER_ROTOR.get());
@@ -25,11 +25,11 @@ public final class SprinklerRenderer implements BlockEntityRenderer<SprinklerBlo
     @Override
     public void render(SprinklerBlockEntity sprinkler, float partialTick, PoseStack poseStack,
                        MultiBufferSource buffers, int packedLight, int packedOverlay) {
-        if (sprinkler.getLevel() == null) return;
+        if (sprinkler.getLevel() == null || !sprinkler.isPressurized()) return;
 
         long gameTime = sprinkler.getLevel().getGameTime();
         // 81° per tick = 4.5 complete turns per second at 20 ticks per second.
-        // Deliberately independent of tank pressure: the rotor never freezes.
+        // The rotor is rendered only while pressurized; no water means no rotation.
         float angle = (float) Math.toDegrees(
                 LaboratoryMath.sprinklerRotationRadians(gameTime, partialTick)
         );
