@@ -130,7 +130,12 @@ jobs:
               "lab_planter.json": 20,
               "lab_bench.json": 18,
               "sprinkler_base.json": 20,
-              "drying_rack.json": 18,
+              "drying_rack.json": 30,
+              "water_pump_base.json": 32,
+              "water_tank_base.json": 32,
+              "ventilation_unit_on.json": 30,
+              "sprinkler_rotor.json": 18,
+              "ventilation_rotor.json": 10,
           }
           for model_name, minimum_elements in required_3d_elements.items():
               path = f"src/main/resources/assets/apoteket/models/block/{model_name}"
