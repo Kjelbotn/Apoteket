@@ -1,0 +1,48 @@
+package com.kjelbotn.apoteket.client;
+
+import com.kjelbotn.apoteket.block.VentilationBlock;
+import com.kjelbotn.apoteket.block.VentilationBlockEntity;
+import com.kjelbotn.apoteket.registry.ModItems;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * Smooth, client-side fan animation. The rotor only spins while the ventilation
+ * unit is switched on; partial ticks keep it fluid between game ticks.
+ */
+public final class VentilationRenderer implements BlockEntityRenderer<VentilationBlockEntity> {
+    private static final ItemStack ROTOR_MODEL = new ItemStack(ModItems.VENTILATION_ROTOR.get());
+    private static final int ROTATION_PERIOD_TICKS = 100;
+
+    public VentilationRenderer(BlockEntityRendererProvider.Context context) {}
+
+    @Override
+    public void render(VentilationBlockEntity fan, float partialTick, PoseStack poseStack,
+                       MultiBufferSource buffers, int packedLight, int packedOverlay) {
+        if (fan.getLevel() == null || !fan.getBlockState().getValue(VentilationBlock.ACTIVE)) return;
+
+        long gameTime = fan.getLevel().getGameTime();
+        float phase = (float) (Math.floorMod(gameTime, ROTATION_PERIOD_TICKS) + partialTick)
+                / ROTATION_PERIOD_TICKS;
+        float angle = phase * 360.0F;
+
+        poseStack.pushPose();
+        // The fan rotor sits on the north-facing front panel of the casing.
+        poseStack.translate(0.5D, 0.5D, 0.035D);
+        poseStack.mulPose(Axis.ZP.rotationDegrees(angle));
+        poseStack.translate(-0.5D, -0.5D, -0.035D);
+
+        Minecraft.getInstance().getItemRenderer().renderStatic(
+                ROTOR_MODEL, ItemDisplayContext.FIXED, packedLight, OverlayTexture.NO_OVERLAY,
+                poseStack, buffers, fan.getLevel(), 0
+        );
+        poseStack.popPose();
+    }
+}
