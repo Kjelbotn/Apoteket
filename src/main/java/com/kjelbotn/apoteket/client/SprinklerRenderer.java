@@ -28,7 +28,7 @@ public final class SprinklerRenderer implements BlockEntityRenderer<SprinklerBlo
         if (sprinkler.getLevel() == null) return;
 
         long gameTime = sprinkler.getLevel().getGameTime();
-        // 0.9° per tick = one complete turn every 400 ticks (20 seconds).
+        // 81° per tick = 4.5 complete turns per second at 20 ticks per second.
         // Deliberately independent of tank pressure: the rotor never freezes.
         float angle = (float) Math.toDegrees(
                 LaboratoryMath.sprinklerRotationRadians(gameTime, partialTick)
