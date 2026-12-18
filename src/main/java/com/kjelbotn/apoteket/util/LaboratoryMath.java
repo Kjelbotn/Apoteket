@@ -6,8 +6,9 @@ package com.kjelbotn.apoteket.util;
  */
 public final class LaboratoryMath {
     public static final int TANK_VISUAL_LEVELS = 8;
-    public static final int SPRINKLER_ROTATION_PERIOD_TICKS = 400;
-    public static final double SPRINKLER_ROTATION_DEGREES_PER_TICK = 0.9D;
+    public static final int SPRINKLER_ROTATION_PERIOD_TICKS = 800;
+    /** 4.5 revolutions per second at 20 Minecraft ticks per second. */
+    public static final double SPRINKLER_ROTATION_DEGREES_PER_TICK = 81.0D;
     /** 4.5 revolutions per second at Minecraft's 20 ticks per second. */
     public static final double VENTILATION_ROTATION_DEGREES_PER_TICK = 81.0D;
     /** 800 ticks is 40 seconds, or exactly 180 full revolutions at 4.5 rps. */
@@ -51,7 +52,7 @@ public final class LaboratoryMath {
                 && Math.abs(relativeY) <= 2;
     }
 
-    /** The sprinkler's rotor turns at 3 RPM, returning an angle in radians. */
+    /** The sprinkler's rotor turns at 4.5 revolutions per second, returning an interpolated angle in radians. */
     public static double sprinklerRotationRadians(long gameTime, float partialTick) {
         double ticks = Math.floorMod(gameTime, SPRINKLER_ROTATION_PERIOD_TICKS) + partialTick;
         return Math.toRadians(ticks * SPRINKLER_ROTATION_DEGREES_PER_TICK);
