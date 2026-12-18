@@ -1,6 +1,6 @@
 {
   "parent": "apoteket:block/water_tank_base",
   "textures": {
-    "panel": "apoteket:block/water_tank_level_6"
+    "water": "apoteket:block/water_tank_level_6"
   }
 }

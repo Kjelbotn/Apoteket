@@ -1,8 +1,8 @@
 package com.kjelbotn.apoteket.client;
 
-import com.kjelbotn.apoteket.block.SprinklerBlockEntity;
 import com.kjelbotn.apoteket.registry.ModItems;
 import com.kjelbotn.apoteket.util.LaboratoryMath;
+import com.kjelbotn.apoteket.block.SprinklerBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -13,6 +13,10 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
+/**
+ * Client-only rotor animation. The sprinkler head is a mechanical part and
+ * continues to rotate even while the water supply is empty.
+ */
 public final class SprinklerRenderer implements BlockEntityRenderer<SprinklerBlockEntity> {
     private static final ItemStack ROTOR_MODEL = new ItemStack(ModItems.SPRINKLER_ROTOR.get());
 
@@ -24,13 +28,13 @@ public final class SprinklerRenderer implements BlockEntityRenderer<SprinklerBlo
         if (sprinkler.getLevel() == null) return;
 
         long gameTime = sprinkler.getLevel().getGameTime();
-        float angle = sprinkler.isPressurized()
-                ? (float) Math.toDegrees(LaboratoryMath.sprinklerRotationRadians(gameTime, partialTick))
-                : 0.0F;
+        // 0.9° per tick = one complete turn every 400 ticks (20 seconds).
+        // Deliberately independent of tank pressure: the rotor never freezes.
+        float angle = (float) Math.toDegrees(
+                LaboratoryMath.sprinklerRotationRadians(gameTime, partialTick)
+        );
 
         poseStack.pushPose();
-        // Rotate around the centre shaft. The rotor model is kept separate from
-        // the static base so its motion is smooth and costs no blockstate updates.
         poseStack.translate(0.5D, 0.0D, 0.5D);
         poseStack.mulPose(Axis.YP.rotationDegrees(angle));
         poseStack.translate(-0.5D, 0.0D, -0.5D);
