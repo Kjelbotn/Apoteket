@@ -48,6 +48,71 @@ jobs:
           if totals["tests"] < 1 or totals["failures"] or totals["errors"]:
               raise SystemExit("JUnit verification failed.")
           PY
+      - name: Validate JSON resources and machine loot tables
+        run: |
+          python3 - <<'PY'
+          import glob
+          import json
+          import os
+
+          json_files = glob.glob("src/main/resources/**/*.json", recursive=True)
+          for path in json_files:
+              with open(path, encoding="utf-8") as handle:
+                  json.load(handle)
+
+          # Geometry files must resolve their own face texture aliases.
+          model_files = glob.glob("src/main/resources/assets/apoteket/models/block/*.json")
+          for path in model_files:
+              with open(path, encoding="utf-8") as handle:
+                  model = json.load(handle)
+              textures = model.get("textures", {})
+              for element in model.get("elements", []):
+                  for face in element.get("faces", {}).values():
+                      texture = face.get("texture", "")
+                      if texture.startswith("#") and texture[1:] not in textures:
+                          raise SystemExit(
+                              f"Unresolved texture alias {texture} in {path}"
+                          )
+
+          # Fluid inventories must follow the tank/machine when mined.
+          for block in ("water_tank", "water_pump", "sprinkler"):
+              path = f"src/main/resources/data/apoteket/loot_table/blocks/{block}.json"
+              with open(path, encoding="utf-8") as handle:
+                  loot = json.load(handle)
+              entries = [
+                  entry
+                  for pool in loot.get("pools", [])
+                  for entry in pool.get("entries", [])
+              ]
+              preserves_data = any(
+                  function.get("function") == "minecraft:copy_components"
+                  and function.get("source") == "block_entity"
+                  and "minecraft:block_entity_data" in function.get("include", [])
+                  for entry in entries
+                  for function in entry.get("functions", [])
+              )
+              if not preserves_data:
+                  raise SystemExit(f"{block} loot table does not preserve block-entity data.")
+
+          languages = {}
+          for language in ("nb_no", "en_us"):
+              path = f"src/main/resources/assets/apoteket/lang/{language}.json"
+              with open(path, encoding="utf-8") as handle:
+                  languages[language] = json.load(handle)
+          missing_nb = sorted(set(languages["en_us"]) - set(languages["nb_no"]))
+          missing_en = sorted(set(languages["nb_no"]) - set(languages["en_us"]))
+          if missing_nb or missing_en:
+              raise SystemExit(
+                  f"Translation key mismatch: nb_no missing {missing_nb}; "
+                  f"en_us missing {missing_en}"
+              )
+
+          print(
+              f"Validated {len(json_files)} JSON resources, "
+              f"{len(model_files)} block models, three fluid-preserving loot tables "
+              "and matching nb_no/en_us translations."
+          )
+          PY
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
