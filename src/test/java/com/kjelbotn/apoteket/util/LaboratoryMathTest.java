@@ -102,6 +102,27 @@ class LaboratoryMathTest {
     }
 
     @Test
+    void sprinklerIrrigationAdvancesAcrossFiveDistinctSectors() {
+        double halfAngle = Math.toRadians(26.0D);
+        for (int pulse = 0; pulse < 5; pulse++) {
+            double angle = LaboratoryMath.sprinklerIrrigationAngleRadians(pulse * 80L, 80);
+            assertEquals(pulse * (Math.PI * 2.0D / 5.0D), angle, 1.0E-9);
+        }
+        assertEquals(0.0D, LaboratoryMath.sprinklerIrrigationAngleRadians(400, 80), 1.0E-9);
+        for (int degrees = 0; degrees < 360; degrees++) {
+            double target = Math.toRadians(degrees);
+            int dx = (int) Math.round(Math.cos(target) * 4.0D);
+            int dz = (int) Math.round(Math.sin(target) * 4.0D);
+            boolean covered = false;
+            for (int pulse = 0; pulse < 5; pulse++) {
+                double angle = LaboratoryMath.sprinklerIrrigationAngleRadians(pulse * 80L, 80);
+                covered |= LaboratoryMath.isInsideSprayArc(dx, dz, angle, halfAngle);
+            }
+            assertTrue(covered, "irrigation sequence should cover " + degrees + " degrees");
+        }
+    }
+
+    @Test
     void fiveSprinklerPulseDirectionsCoverTheFullCircle() {
         double halfAngle = Math.toRadians(26.0D);
         for (int degrees = 0; degrees < 360; degrees++) {
