@@ -23,6 +23,11 @@ public final class DryingRackBlockEntity extends BlockEntity {
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(SLOT_COUNT, ItemStack.EMPTY);
     private final int[] progress = new int[SLOT_COUNT];
+    // Rendering asks for the visual item every frame. Cache the dried preview
+    // after the halfway point instead of allocating a new ItemStack per frame.
+    private final ItemStack[] driedVisualCache = {
+            ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY
+    };
     private boolean ventilationBoost;
 
     public DryingRackBlockEntity(BlockPos pos, BlockState state) {
@@ -48,6 +53,7 @@ public final class DryingRackBlockEntity extends BlockEntity {
 
             if (rack.progress[slot] >= DRYING_TICKS) {
                 rack.items.set(slot, driedResult(stack));
+                rack.driedVisualCache[slot] = ItemStack.EMPTY;
                 level.playSound(null, pos, net.minecraft.sounds.SoundEvents.WOOL_HIT,
                         net.minecraft.sounds.SoundSource.BLOCKS, 0.35F, 1.2F);
                 changed = true;
@@ -112,6 +118,7 @@ public final class DryingRackBlockEntity extends BlockEntity {
             if (items.get(slot).isEmpty()) {
                 items.set(slot, stack.copyWithCount(1));
                 progress[slot] = 0;
+                driedVisualCache[slot] = ItemStack.EMPTY;
                 sync();
                 return true;
             }
@@ -125,6 +132,7 @@ public final class DryingRackBlockEntity extends BlockEntity {
                 ItemStack result = items.get(slot).copy();
                 items.set(slot, ItemStack.EMPTY);
                 progress[slot] = 0;
+                driedVisualCache[slot] = ItemStack.EMPTY;
                 sync();
                 return result;
             }
@@ -142,6 +150,7 @@ public final class DryingRackBlockEntity extends BlockEntity {
                         worldPosition.getZ(), stack);
                 items.set(slot, ItemStack.EMPTY);
                 progress[slot] = 0;
+                driedVisualCache[slot] = ItemStack.EMPTY;
             }
         }
     }
@@ -155,11 +164,15 @@ public final class DryingRackBlockEntity extends BlockEntity {
     public ItemStack getVisualItem(int slot) {
         ItemStack stack = items.get(slot);
         if (stack.isEmpty()) return ItemStack.EMPTY;
-        if (progress[slot] >= DRYING_TICKS / 2) {
-            ItemStack dried = driedResult(stack);
-            return dried.isEmpty() ? stack : dried;
+        if (progress[slot] < DRYING_TICKS / 2) return stack;
+
+        ItemStack cached = driedVisualCache[slot];
+        if (cached.isEmpty()) {
+            cached = driedResult(stack);
+            if (cached.isEmpty()) return stack;
+            driedVisualCache[slot] = cached;
         }
-        return stack;
+        return cached;
     }
 
     public int getProgress(int slot) { return progress[slot]; }
@@ -203,6 +216,7 @@ public final class DryingRackBlockEntity extends BlockEntity {
                     ? ItemStack.parse(registries, tag.getCompound("Item" + slot)).orElse(ItemStack.EMPTY)
                     : ItemStack.EMPTY);
             progress[slot] = Math.max(0, Math.min(DRYING_TICKS, tag.getInt("Progress" + slot)));
+            driedVisualCache[slot] = ItemStack.EMPTY;
         }
         ventilationBoost = tag.getBoolean("VentilationBoost");
     }
