@@ -41,7 +41,7 @@ public final class SprinklerBlockEntity extends BlockEntity {
         long time = level.getGameTime();
 
         // The two-nozzle rotor advances in quarter turns while the head is pressurised.
-        if (time % 3 == 0) {
+        if (time % 8 == 0) {
             int nextRotation = (state.getValue(SprinklerBlock.ROTATION) + 1) & 3;
             level.setBlock(pos, state.setValue(SprinklerBlock.ROTATION, nextRotation), 3);
             state = level.getBlockState(pos);

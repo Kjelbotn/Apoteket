@@ -98,7 +98,7 @@ Durations can be balanced after in-game testing.
 - Mekanism is optional. Standard furnace recipes are usable by the Energized Smelter.
 - Crusher and Enrichment Chamber recipes are deferred until a dedicated optional integration can be validated against a specific Mekanism build.
 
-## Implemented in 1.2.0
+## Implemented in 1.2.1
 
 - NeoForge workspace and mod metadata.
 - Six crop blocks and six plantable seed items with six starter-seed crafting recipes.
@@ -134,7 +134,7 @@ Durations can be balanced after in-game testing.
 - Water Tank interaction reports exact stored mB and fill percentage; NBT remains the source of truth.
 - Water Pump shift-right-click reports the real 4,000 mB internal buffer.
 - Water Pump has distinct active/inactive indicator textures.
-- Sprinkler uses a multipart block model with a rotating twin-nozzle rotor, updated through four synchronized blockstate orientations.
+- Sprinkler uses a multipart block model with a rotating twin-nozzle rotor, updated through four synchronized blockstate orientations at a calmer eight-tick step.
 - Sprinkler emits directed water droplets from the rotating nozzles, consumes a fixed water amount per cycle, and adds moisture gradually to nearby planters.
 - Ventilation has distinct running/stopped fan textures and emits three lanes of directional airflow plus a subtle dust trail.
 - Ventilation within four blocks doubles drying progress on a Drying Rack.
