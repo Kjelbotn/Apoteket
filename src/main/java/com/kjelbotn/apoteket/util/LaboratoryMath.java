@@ -125,11 +125,6 @@ public final class LaboratoryMath {
                 && side == facing;
     }
 
-    /** Whether the client-visible sprinkler state changed between empty and pressurized. */
-    public static boolean isPressurizationChanged(boolean previouslyPressurized, int currentAmount) {
-        return previouslyPressurized != (currentAmount > 0);
-    }
-
     /** Integer fluid throughput per tick, returning zero for invalid intervals. */
     public static int fluidRatePerTick(int millibuckets, int ticks) {
         if (millibuckets <= 0 || ticks <= 0) return 0;

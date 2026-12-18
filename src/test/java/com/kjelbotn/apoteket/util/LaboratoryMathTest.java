@@ -143,15 +143,6 @@ class LaboratoryMathTest {
     }
 
     @Test
-    void sprinklerOnlyNeedsClientUpdatesWhenPressurizationChanges() {
-        assertTrue(LaboratoryMath.isPressurizationChanged(false, 1));
-        assertFalse(LaboratoryMath.isPressurizationChanged(false, 0));
-        assertFalse(LaboratoryMath.isPressurizationChanged(true, 500));
-        assertTrue(LaboratoryMath.isPressurizationChanged(true, 0));
-        assertFalse(LaboratoryMath.isPressurizationChanged(false, -1));
-    }
-
-    @Test
     void pumpCapabilitiesAreRestrictedToRearIntakeAndFrontDischarge() {
         Direction[] facings = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
         for (Direction facing : facings) {

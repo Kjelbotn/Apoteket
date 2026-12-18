@@ -30,16 +30,11 @@ public final class SprinklerBlockEntity extends BlockEntity {
         @Override
         protected void onContentsChanged() {
             setChanged();
-            boolean pressurized = tank.getFluidAmount() > 0;
-            if (LaboratoryMath.isPressurizationChanged(syncedPressurized, tank.getFluidAmount())) {
-                syncedPressurized = pressurized;
-                sync();
-            }
+            sync();
         }
     };
 
     private int lastWateredBlocks;
-    private boolean syncedPressurized;
 
     public SprinklerBlockEntity(BlockPos pos, BlockState state) {
         super(com.kjelbotn.apoteket.registry.ModBlockEntities.SPRINKLER.get(), pos, state);
@@ -224,7 +219,6 @@ public final class SprinklerBlockEntity extends BlockEntity {
             tank.readFromNBT(registries, tag.getCompound("Water"));
         }
         lastWateredBlocks = Math.max(0, tag.getInt("LastWateredBlocks"));
-        syncedPressurized = tank.getFluidAmount() > 0;
     }
 
     @Override
