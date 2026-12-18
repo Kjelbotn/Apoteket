@@ -148,7 +148,7 @@ class LaboratoryMathTest {
         assertFalse(LaboratoryMath.isPressurizationChanged(false, 0));
         assertFalse(LaboratoryMath.isPressurizationChanged(true, 500));
         assertTrue(LaboratoryMath.isPressurizationChanged(true, 0));
-        assertTrue(LaboratoryMath.isPressurizationChanged(false, -1) == false);
+        assertFalse(LaboratoryMath.isPressurizationChanged(false, -1));
     }
 
     @Test
