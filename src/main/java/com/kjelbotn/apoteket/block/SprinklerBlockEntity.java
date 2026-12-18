@@ -25,6 +25,10 @@ public final class SprinklerBlockEntity extends BlockEntity {
     public static final int WATERING_RADIUS = 4;
     public static final int WATERING_DEPTH = 4;
     public static final double SPRAY_HALF_ANGLE_DEGREES = 26.0D;
+    private static final double[] SPRAY_LANE_ANGLES = {
+            Math.toRadians(-18.0D), 0.0D, Math.toRadians(18.0D)
+    };
+    private static final double[] SPRAY_DISTANCES = {1.55D, 3.15D};
 
     private final FluidTank tank = new FluidTank(CAPACITY, stack -> stack.is(Fluids.WATER)) {
         @Override
@@ -65,10 +69,11 @@ public final class SprinklerBlockEntity extends BlockEntity {
         if (!(level instanceof ServerLevel serverLevel) || !sprinkler.isPressurized()) return;
 
         long gameTime = level.getGameTime();
-        double angle = LaboratoryMath.sprinklerRotationRadians(gameTime, 0.0F);
 
         // The visible droplets and the irrigation sector use this same angle.
+        // Avoid trigonometry on the other nine ticks between particle bursts.
         if (gameTime % 10L == 0L) {
+            double angle = LaboratoryMath.sprinklerRotationRadians(gameTime, 0.0F);
             spawnSprayParticles(serverLevel, pos, angle);
         }
 
@@ -86,9 +91,6 @@ public final class SprinklerBlockEntity extends BlockEntity {
      * distributed along the visible arc, and each lane stops at the first wall.
      */
     private static void spawnSprayParticles(ServerLevel level, BlockPos pos, double angle) {
-        double[] laneAngles = {Math.toRadians(-18.0D), 0.0D, Math.toRadians(18.0D)};
-        double[] distances = {1.55D, 3.15D};
-
         for (int nozzle = 0; nozzle < 2; nozzle++) {
             double nozzleAngle = angle + nozzle * Math.PI;
             double baseX = Math.cos(nozzleAngle);
@@ -100,13 +102,13 @@ public final class SprinklerBlockEntity extends BlockEntity {
                     pos.getZ() + 0.5D + baseZ * 0.40D,
                     0, baseX * 0.08D, 0.025D, baseZ * 0.08D, 1.0D);
 
-            for (double laneOffset : laneAngles) {
+            for (double laneOffset : SPRAY_LANE_ANGLES) {
                 double laneAngle = nozzleAngle + laneOffset;
                 double dx = Math.cos(laneAngle);
                 double dz = Math.sin(laneAngle);
                 boolean laneBlocked = false;
 
-                for (double distance : distances) {
+                for (double distance : SPRAY_DISTANCES) {
                     int rayX = (int) Math.round(dx * distance);
                     int rayZ = (int) Math.round(dz * distance);
                     if (laneBlocked || !hasClearSprayPath(level, pos, rayX, rayZ)) {
